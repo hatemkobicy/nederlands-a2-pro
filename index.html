@@ -343,6 +343,18 @@
       #main-content button { min-height: 40px; }
       header button:not([data-swatch]), header summary { min-height: 36px; }
       input, select, textarea { font-size: 16px !important; }
+      #main-section-nav, #theme-nav, #exam-theme-nav {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        justify-content: flex-start;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 2px;
+      }
+      #main-section-nav::-webkit-scrollbar,
+      #theme-nav::-webkit-scrollbar,
+      #exam-theme-nav::-webkit-scrollbar { display: none; }
+      #main-section-nav > *, #theme-nav > *, #exam-theme-nav > * { flex-shrink: 0; }
     }
     html { -webkit-text-size-adjust: 100%; }
     body { overflow-x: hidden; }
@@ -553,7 +565,7 @@
   <!-- ===================================================================
        CONTROL BAR: MAIN 3-SECTION SWITCHER + GRAMMAR SUB-CONTROLS
        =================================================================== -->
-  <section class="surface-sticky sticky top-0 backdrop-blur-md shadow-sm z-30">
+  <section class="surface-sticky lg:sticky lg:top-0 backdrop-blur-md shadow-sm z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-3">
 
       <!-- Prominent Top 3-Section Switcher -->
