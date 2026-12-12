@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nederlands A2 Pro — Interactive Dutch A2 Study Guide</title>
+  <title>Nederlands A1 + A2 Pro — Interactive Dutch Study Guide</title>
 
   <!-- Google Fonts: Cairo for Arabic, Inter for Dutch & English -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -282,14 +282,103 @@
       font-weight: 800;
       color: var(--primary);
     }
+
+    #level-welcome {
+      display: flex;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 8% 12%, rgba(56, 189, 248, 0.18), transparent 25rem),
+        radial-gradient(circle at 94% 88%, rgba(99, 102, 241, 0.15), transparent 27rem),
+        var(--bg-page);
+    }
+    #level-welcome[hidden], #site-app[hidden], #welcome-continue-wrap[hidden] { display: none !important; }
+    #grammar-controls-summary::-webkit-details-marker { display: none; }
+    #grammar-controls-details:not([open]) > #grammar-controls-wrap { display: none; }
+    @media (min-width: 768px) {
+      #grammar-controls-summary { display: none; }
+      #grammar-controls-details:not([open]) > #grammar-controls-wrap { display: block; }
+    }
+    .level-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .level-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+      box-shadow: 0 24px 55px rgba(15, 23, 42, 0.13);
+    }
+    [data-dark="true"] .level-card:hover { box-shadow: 0 24px 55px rgba(0, 0, 0, 0.28); }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased">
+
+  <main id="level-welcome" class="flex items-center justify-center px-4 py-10 sm:py-16">
+    <div class="w-full max-w-5xl">
+      <div class="text-center mb-9 sm:mb-12">
+        <div id="welcome-lang-switcher" class="inline-flex items-center gap-1 surface-card p-1 rounded-2xl shadow-sm mb-5" role="group" aria-label="اختر لغة الواجهة">
+          <button id="welcome-lang-btn-ar" type="button" onclick="setLangMode('ar')" aria-pressed="true" class="px-3 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer">🇸🇦 العربية</button>
+          <button id="welcome-lang-btn-en" type="button" onclick="setLangMode('en')" aria-pressed="false" class="px-3 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer font-latin">🇬🇧 English</button>
+        </div>
+        <div class="inline-flex items-center gap-2 rounded-full badge-primary px-4 py-2 text-sm font-extrabold mb-5">
+          <span>🇳🇱</span><span id="welcome-brand" class="font-latin">Nederlands • تعلم الهولندية</span>
+        </div>
+        <h1 id="welcome-title" class="text-3xl sm:text-5xl font-black tracking-tight" style="color: var(--primary);">مرحباً بك في رحلة تعلم الهولندية</h1>
+        <p id="welcome-subtitle" class="font-latin text-lg sm:text-2xl font-black mt-3">اختر مستوى اللغة الهولندية</p>
+      </div>
+
+      <div id="welcome-continue-wrap" hidden class="flex justify-center mb-6">
+        <button id="welcome-continue-btn" type="button" onclick="continueLastLevel()" class="btn-primary inline-flex items-center gap-2 rounded-2xl px-5 py-3 text-sm font-extrabold shadow-md transition hover:opacity-90">▶ متابعة التعلم</button>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-5 sm:gap-7">
+        <button type="button" onclick="chooseLevel('A1')" class="level-card surface-card rounded-[2rem] p-6 sm:p-8 text-start shadow-lg cursor-pointer">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span id="welcome-a1-kicker" class="badge-primary inline-flex rounded-full px-3 py-1 text-xs font-extrabold mb-3">🌱 للمبتدئين</span>
+              <h2 class="font-latin text-4xl sm:text-5xl font-black" style="color: var(--primary);">A1</h2>
+            </div>
+            <span class="text-5xl" aria-hidden="true">👋</span>
+          </div>
+          <p id="welcome-a1-tagline" class="font-latin text-lg font-extrabold mt-4">ابدأ بالأساسيات</p>
+          <p id="welcome-a1-description" class="text-sm sm:text-base text-body-c font-semibold mt-2 leading-7">تعلم التعارف والمدرسة والسكن والطعام والصحة والملابس والسفر والهوايات. أمثلة وتمارين للمضارع بأفعال منتظمة فقط، بلا زمن الماضي.</p>
+          <p id="welcome-a1-tense" dir="ltr" class="font-latin text-xs sm:text-sm text-muted-c font-semibold mt-2">المضارع والأفعال المنتظمة فقط، دون الماضي.</p>
+          <div class="flex flex-wrap gap-2 mt-5">
+            <span id="welcome-a1-theme-badge" class="surface-subtle rounded-xl px-3 py-1.5 text-xs font-bold">📚 8 محاور</span>
+            <span id="welcome-a1-phrases-badge" class="surface-subtle rounded-xl px-3 py-1.5 text-xs font-bold">💬 عبارات وحوارات يومية</span>
+            <span id="welcome-a1-source-badge" class="surface-subtle rounded-xl px-3 py-1.5 text-xs font-bold">📖 من كتاب TaalCompleet A1</span>
+          </div>
+          <span id="welcome-a1-cta" class="btn-primary inline-flex items-center gap-2 rounded-2xl px-5 py-3 mt-7 text-sm font-extrabold shadow-md">ابدأ مستوى A1 <span>←</span></span>
+        </button>
+
+        <button type="button" onclick="chooseLevel('A2')" class="level-card surface-card rounded-[2rem] p-6 sm:p-8 text-start shadow-lg cursor-pointer">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span id="welcome-a2-kicker" class="badge-primary inline-flex rounded-full px-3 py-1 text-xs font-extrabold mb-3">🚀 المستوى التالي</span>
+              <h2 class="font-latin text-4xl sm:text-5xl font-black" style="color: var(--primary);">A2</h2>
+            </div>
+            <span class="text-5xl" aria-hidden="true">📚</span>
+          </div>
+          <p id="welcome-a2-tagline" class="font-latin text-lg font-extrabold mt-4">واصل تطوير مهاراتك في الهولندية</p>
+          <p id="welcome-a2-description" class="text-sm sm:text-base text-body-c font-semibold mt-2 leading-7">تابع القواعد والمفردات والأفعال والامتحانات التفاعلية في المنصة الحالية للمستوى الثاني.</p>
+          <div class="flex flex-wrap gap-2 mt-5">
+            <span id="welcome-a2-lessons-badge" class="surface-subtle rounded-xl px-3 py-1.5 text-xs font-bold">📚 47 درساً</span>
+            <span id="welcome-a2-vocab-badge" class="surface-subtle rounded-xl px-3 py-1.5 text-xs font-bold">📖 184 كلمة</span>
+            <span id="welcome-a2-exams-badge" class="surface-subtle rounded-xl px-3 py-1.5 text-xs font-bold">📝 امتحانات تفاعلية</span>
+          </div>
+          <span id="welcome-a2-cta" class="btn-primary inline-flex items-center gap-2 rounded-2xl px-5 py-3 mt-7 text-sm font-extrabold shadow-md">ابدأ مستوى A2 <span>←</span></span>
+        </button>
+      </div>
+      <p id="welcome-footer" class="text-center text-xs text-muted-c font-semibold mt-8">يمكنك تغيير المستوى لاحقاً والعودة إلى اختيار المستوى من أعلى الصفحة.</p>
+    </div>
+  </main>
 
   <!-- Toast Notification (Never uses alert/confirm) -->
   <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-4">
     <div id="toast-message" class="bg-slate-900 text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-2xl shadow-2xl border border-slate-700"></div>
   </div>
+
+  <div id="site-app" hidden>
 
   <!-- ===================================================================
        TOP HERO HEADER (Language Switcher + Dark Mode + 5 Color Swatches)
@@ -299,6 +388,7 @@
 
       <!-- Top Utility Bar: Language Version Switcher + Font Size + Palette + Dark Mode -->
       <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-white/15">
+        <button id="level-switch-btn" type="button" onclick="showLevelWelcome()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-black/25 border border-white/20 hover:bg-white/15 transition cursor-pointer">🔄 تغيير المستوى</button>
         <!-- Language Mode Switcher -->
         <div class="inline-flex items-center gap-1 bg-black/25 backdrop-blur-md p-1 rounded-2xl border border-white/20" role="group" aria-label="Language Version">
           <button
@@ -411,20 +501,27 @@
   <!-- ===================================================================
        CONTROL BAR: MAIN 3-SECTION SWITCHER + GRAMMAR SUB-CONTROLS
        =================================================================== -->
-  <section class="surface-sticky backdrop-blur-md shadow-sm z-30">
+  <section class="surface-sticky sticky top-0 backdrop-blur-md shadow-sm z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-3">
 
       <!-- Prominent Top 3-Section Switcher -->
       <nav id="main-section-nav" aria-label="Main Sections" class="flex flex-wrap items-center justify-center sm:justify-start gap-2"></nav>
 
-      <!-- Grammar-Only Controls: Color Legend + Display Toggles + Wrapping Thema 1..8 Bar -->
+      <!-- Grammar display controls; theme selectors stay visible in the sticky bar. -->
+      <details id="grammar-controls-details" class="space-y-2">
+        <summary id="grammar-controls-summary" class="md:hidden surface-subtle rounded-xl px-3 py-2 text-xs font-extrabold cursor-pointer list-none flex items-center justify-between gap-2">
+          <span>⚙️ خيارات عرض الدرس</span><span aria-hidden="true">⌄</span>
+        </summary>
       <div id="grammar-controls-wrap" class="space-y-3 pt-2.5 border-t" style="border-color: var(--border-main);">
         <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-2.5">
           <div id="color-legend" class="flex flex-wrap items-center gap-1.5 text-[11px] sm:text-xs"></div>
           <div id="display-toggles" class="flex flex-wrap items-center gap-1.5 shrink-0"></div>
         </div>
-        <nav id="theme-nav" aria-label="Themes" class="flex flex-wrap items-center gap-2 pt-2.5 border-t" style="border-color: var(--border-main);"></nav>
       </div>
+      </details>
+
+      <nav id="theme-nav" aria-label="Grammar themes" class="hidden flex flex-wrap items-center gap-2 pt-2.5 border-t" style="border-color: var(--border-main);"></nav>
+      <nav id="exam-theme-nav" aria-label="Exam themes" class="hidden flex flex-wrap items-center gap-2 pt-2.5 border-t" style="border-color: var(--border-main);"></nav>
     </div>
   </section>
 
@@ -482,6 +579,9 @@
     </div>
   </footer>
 
+  </div>
+
+  <script src="a1-content.js"></script>
   <script>
     // =========================================================================
     // 1. UI TRANSLATION STRINGS (ARABIC vs ENGLISH-ONLY MODE)
@@ -508,6 +608,7 @@
         secGrammar: '📚 القواعد والإملاء',
         secVocab: '📖 الكلمات الجديدة',
         secVerbs: '⚡ الأفعال الشاذة',
+        secDaily: '💬 كلمات وجمل يومية',
         secExams: '📝 الامتحانات (Toetsen)',
         legendTitle: '🎨 مفتاح الألوان:',
         legSub: 'الفاعل',
@@ -542,7 +643,7 @@
         goVocabBtn: '📖 انتقل لقسم الكلمات الجديدة ←',
         freqTitle: '📊 مقياس ظروف التكرار (Frequency Scale):',
         // Vocabulary UI
-        vocabBadge: (n) => `📖 قائمة كلمات مستوى A2 • ${n} كلمة أساسية`,
+        vocabBadge: (n) => `📖 قائمة كلمات مستوى ${state.level} • ${n} كلمة أساسية`,
         vocabHeading: 'الكلمات الجديدة (<span class="font-latin">Woordenlijst A2</span>)',
         vocabSub: 'مرتبة ومترجمة مع مثال هولندي بسيط ونطق صوتي لكل كلمة وإمكانية الحفظ والاختبار الذاتي',
         vocabSearchPh: '🔍 ابحث عن كلمة (هولندي، عربي، إنجليزي، أو داخل المثال)...',
@@ -637,6 +738,7 @@
         secGrammar: '📚 Grammar & Spelling',
         secVocab: '📖 Vocabulary',
         secVerbs: '⚡ Irregular Verbs',
+        secDaily: '💬 Daily words & phrases',
         secExams: '📝 Exams (Toetsen)',
         legendTitle: '🎨 Color Key:',
         legSub: 'Subject',
@@ -671,7 +773,7 @@
         goVocabBtn: '📖 Go to Vocabulary Section →',
         freqTitle: '📊 Visual Frequency Scale:',
         // Vocabulary UI
-        vocabBadge: (n) => `📖 Dutch A2 Core Vocabulary • ${n} Essential Words`,
+        vocabBadge: (n) => `📖 Dutch ${state.level} Core Vocabulary • ${n} Essential Words`,
         vocabHeading: 'New Vocabulary (Woordenlijst A2)',
         vocabSub: 'Every word comes with a simple Dutch example sentence, audio pronunciation & progress tracking',
         vocabSearchPh: '🔍 Search word (Dutch, English, or inside examples)...',
@@ -750,7 +852,7 @@
     // =========================================================================
     // 2. THEMES METADATA (THEMA 1..8)
     // =========================================================================
-    const THEMES = [
+    const A2_THEMES = [
       { id: 1, title: 'Thema 1: Verhuizen', icon: '🏠', ar: 'الانتقال للسكن', en: 'Moving House' },
       { id: 2, title: 'Thema 2: Nederland', icon: '🌷', ar: 'هولندا', en: 'The Netherlands' },
       { id: 3, title: 'Thema 3: Kinderen', icon: '👨‍👩‍👧‍👦', ar: 'الأطفال والمدرسة', en: 'Children & School' },
@@ -764,7 +866,7 @@
     // =========================================================================
     // 3. ALL 47 GRAMMAR & SPELLING LESSONS (THEMA 1–8)
     // =========================================================================
-    const LESSONS = [
+    const A2_LESSONS = [
       // ==================== THEMA 1: VERHUIZEN (8 LESSONS) ====================
       {
         id: '1.2', thema: 1,
@@ -1876,7 +1978,7 @@
       ['de vuilnisbak, -ken', 8, '8.11', 3, 'حاوية القمامة', 'trash bin', 'Gooi het plastic in de vuilnisbak.', 'ارمِ البلاستيك في حاوية القمامة.', 'Throw the plastic into the trash bin.'],
     ];
 
-    const VOCABULARY = VOCAB_RAW.map((r, i) => ({
+    const A2_VOCABULARY = VOCAB_RAW.map((r, i) => ({
       id: `v${i + 1}`,
       word: r[0],
       thema: r[1],
@@ -2014,7 +2116,7 @@
       ['zwemmen', 'zwom', 'zwommen', 'hebben / zijn gezwommen', 'both', 2, 2, 'يسبح', 'to swim', 'We hebben een uur in het zwembad gezwommen.', 'سبحنا لمدة ساعة في المسبح.', 'We swam for an hour in the pool.'],
     ];
 
-    const IRREGULAR_VERBS = VERBS_RAW.map((r, i) => ({
+    const A2_IRREGULAR_VERBS = VERBS_RAW.map((r, i) => ({
       id: `iv${i + 1}`,
       inf: r[0],
       ovtSg: r[1],
@@ -2033,7 +2135,7 @@
     // =========================================================================
     // 5B. ALL 8 INTERACTIVE PRACTICE EXAMS (TOETSEN THEMA 1–8)
     // =========================================================================
-    const EXAMS = [
+    const A2_EXAMS = [
       // ==================== TOETS THEMA 1: VERHUIZEN ====================
       {
         thema: 1,
@@ -2805,8 +2907,21 @@
       },
     ];
 
+    const A1_CONTENT = window.A1_CONTENT || {
+      themes: [], lessons: [], vocabulary: [], dailyPhrases: [], examQuestions: [],
+    };
+
+    // The existing A2 curriculum stays intact; these references switch by level.
+    let THEMES = A2_THEMES;
+    let LESSONS = A2_LESSONS;
+    let VOCABULARY = A2_VOCABULARY;
+    let IRREGULAR_VERBS = A2_IRREGULAR_VERBS;
+    let EXAMS = A2_EXAMS;
+    let TOTAL_LESSONS = 0;
+    let TOTAL_QUESTIONS = 0;
+
     // =========================================================================
-    // 6. STATE & PERSISTENCE (NEUTRAL nl_a2_pro_ KEYS)
+    // 6. STATE & PERSISTENCE
     // =========================================================================
     const LS_KEYS = {
       lang: 'nl_a2_pro_lang',
@@ -2815,6 +2930,8 @@
       font: 'nl_a2_pro_font',
       section: 'nl_a2_pro_section',
       examThema: 'nl_a2_pro_exam_thema',
+      lastLevel: 'nl_a2_pro_last_level',
+      lesson: 'nl_a2_pro_lesson',
       progress: 'nl_a2_pro_progress',
       mastered: 'nl_a2_pro_mastered',
       examScores: 'nl_a2_pro_exam_scores',
@@ -2822,6 +2939,7 @@
     const FONT_SIZES = [85, 92, 100, 112, 125];
 
     const state = {
+      level: 'A2',
       lang: 'ar',             // 'ar' | 'en'
       palette: 'indigo',      // 'indigo' | 'emerald' | 'purple' | 'sunset' | 'rose'
       dark: false,
@@ -2836,6 +2954,12 @@
       studied: {},
       learnedVocab: {},
       learnedVerbs: {},
+      learnedPhrases: {},
+      a1ExamAnswers: {},
+      a1WordOrderAnswers: {},
+      a1WordOrderChecked: {},
+      phraseSearch: '',
+      phraseThema: 'all',
       // Vocabulary controls
       vocabSearch: '',
       vocabSort: 'thema',     // 'alpha' | 'imp' | 'thema'
@@ -2858,8 +2982,24 @@
       examState: {},          // per thema: { p1:{}, p2:{}, p3:{}, p4:{}, p5Text:{}, p5Check:{}, p5Model:{}, p6:{}, showTranscript:false, checked:false }
     };
 
-    const TOTAL_LESSONS = LESSONS.length;
-    const TOTAL_QUESTIONS = LESSONS.reduce((acc, l) => acc + l.quiz.length, 0);
+    function setLevelData(level) {
+      state.level = level === 'A1' ? 'A1' : 'A2';
+      if (state.level === 'A1') {
+        THEMES = A1_CONTENT.themes;
+        LESSONS = A1_CONTENT.lessons;
+        VOCABULARY = A1_CONTENT.vocabulary;
+        IRREGULAR_VERBS = [];
+        EXAMS = [{ thema: 1 }];
+      } else {
+        THEMES = A2_THEMES;
+        LESSONS = A2_LESSONS;
+        VOCABULARY = A2_VOCABULARY;
+        IRREGULAR_VERBS = A2_IRREGULAR_VERBS;
+        EXAMS = A2_EXAMS;
+      }
+      TOTAL_LESSONS = LESSONS.length;
+      TOTAL_QUESTIONS = LESSONS.reduce((acc, lesson) => acc + lesson.quiz.length, 0);
+    }
 
     function getExamSession(th) {
       if (!state.examState[th]) {
@@ -2869,6 +3009,61 @@
         };
       }
       return state.examState[th];
+    }
+
+    function levelStorageKey(name) {
+      return state.level === 'A2' ? LS_KEYS[name] : LS_KEYS[name].replace('nl_a2_pro_', 'nl_a1_pro_');
+    }
+
+    function loadLevelState() {
+      state.activeSection = 'grammar';
+      state.activeExamThema = 1;
+      state.activeLessonId = state.level === 'A1' ? 'A1.1' : '1.2';
+      state.answers = {};
+      state.studied = {};
+      state.learnedVocab = {};
+      state.learnedVerbs = {};
+      state.learnedPhrases = {};
+      state.a1ExamAnswers = {};
+      state.a1WordOrderAnswers = {};
+      state.a1WordOrderChecked = {};
+      state.examBestScores = {};
+      state.examState = {};
+
+      try {
+        const sec = localStorage.getItem(levelStorageKey('section'));
+        if (['grammar', 'vocab', 'verbs', 'exams'].includes(sec)) state.activeSection = sec;
+
+        const exTh = parseInt(localStorage.getItem(levelStorageKey('examThema')), 10);
+        if (!Number.isNaN(exTh) && exTh >= 1 && exTh <= 8) state.activeExamThema = exTh;
+
+        const savedLesson = localStorage.getItem(levelStorageKey('lesson'));
+        if (savedLesson) state.activeLessonId = savedLesson;
+
+        const progRaw = localStorage.getItem(levelStorageKey('progress'));
+        if (progRaw) {
+          const prog = JSON.parse(progRaw);
+          if (prog.answers && typeof prog.answers === 'object') state.answers = prog.answers;
+          if (prog.studied && typeof prog.studied === 'object') state.studied = prog.studied;
+          if (prog.a1ExamAnswers && typeof prog.a1ExamAnswers === 'object') state.a1ExamAnswers = prog.a1ExamAnswers;
+          if (prog.a1WordOrderAnswers && typeof prog.a1WordOrderAnswers === 'object') state.a1WordOrderAnswers = prog.a1WordOrderAnswers;
+          if (prog.a1WordOrderChecked && typeof prog.a1WordOrderChecked === 'object') state.a1WordOrderChecked = prog.a1WordOrderChecked;
+        }
+
+        const mastRaw = localStorage.getItem(levelStorageKey('mastered'));
+        if (mastRaw) {
+          const mast = JSON.parse(mastRaw);
+          if (mast.learnedVocab && typeof mast.learnedVocab === 'object') state.learnedVocab = mast.learnedVocab;
+          if (mast.learnedVerbs && typeof mast.learnedVerbs === 'object') state.learnedVerbs = mast.learnedVerbs;
+          if (mast.learnedPhrases && typeof mast.learnedPhrases === 'object') state.learnedPhrases = mast.learnedPhrases;
+        }
+
+        const scoresRaw = localStorage.getItem(levelStorageKey('examScores'));
+        if (scoresRaw) {
+          const scores = JSON.parse(scoresRaw);
+          if (scores && typeof scores === 'object') state.examBestScores = scores;
+        }
+      } catch (e) { /* Ignore storage issues */ }
     }
 
     function loadState() {
@@ -2884,33 +3079,8 @@
 
         const fontIdx = parseInt(localStorage.getItem(LS_KEYS.font), 10);
         if (!Number.isNaN(fontIdx) && fontIdx >= 0 && fontIdx < FONT_SIZES.length) state.fontIdx = fontIdx;
-
-        const sec = localStorage.getItem(LS_KEYS.section);
-        if (['grammar', 'vocab', 'verbs', 'exams'].includes(sec)) state.activeSection = sec;
-
-        const exTh = parseInt(localStorage.getItem(LS_KEYS.examThema), 10);
-        if (!Number.isNaN(exTh) && exTh >= 1 && exTh <= 8) state.activeExamThema = exTh;
-
-        const progRaw = localStorage.getItem(LS_KEYS.progress);
-        if (progRaw) {
-          const prog = JSON.parse(progRaw);
-          if (prog.answers && typeof prog.answers === 'object') state.answers = prog.answers;
-          if (prog.studied && typeof prog.studied === 'object') state.studied = prog.studied;
-        }
-
-        const mastRaw = localStorage.getItem(LS_KEYS.mastered);
-        if (mastRaw) {
-          const mast = JSON.parse(mastRaw);
-          if (mast.learnedVocab && typeof mast.learnedVocab === 'object') state.learnedVocab = mast.learnedVocab;
-          if (mast.learnedVerbs && typeof mast.learnedVerbs === 'object') state.learnedVerbs = mast.learnedVerbs;
-        }
-
-        const scoresRaw = localStorage.getItem(LS_KEYS.examScores);
-        if (scoresRaw) {
-          const scores = JSON.parse(scoresRaw);
-          if (scores && typeof scores === 'object') state.examBestScores = scores;
-        }
       } catch (e) { /* Ignore storage issues */ }
+      loadLevelState();
     }
 
     function saveState() {
@@ -2919,17 +3089,25 @@
         localStorage.setItem(LS_KEYS.theme, state.palette);
         localStorage.setItem(LS_KEYS.dark, String(state.dark));
         localStorage.setItem(LS_KEYS.font, String(state.fontIdx));
-        localStorage.setItem(LS_KEYS.section, state.activeSection);
-        localStorage.setItem(LS_KEYS.examThema, String(state.activeExamThema));
-        localStorage.setItem(LS_KEYS.progress, JSON.stringify({
+        const appIsOpen = !document.getElementById('site-app')?.hidden;
+        if (!appIsOpen) return;
+        localStorage.setItem(LS_KEYS.lastLevel, state.level);
+        localStorage.setItem(levelStorageKey('lesson'), state.activeLessonId);
+        localStorage.setItem(levelStorageKey('section'), state.activeSection);
+        localStorage.setItem(levelStorageKey('examThema'), String(state.activeExamThema));
+        localStorage.setItem(levelStorageKey('progress'), JSON.stringify({
           answers: state.answers,
           studied: state.studied,
+          a1ExamAnswers: state.a1ExamAnswers,
+          a1WordOrderAnswers: state.a1WordOrderAnswers,
+          a1WordOrderChecked: state.a1WordOrderChecked,
         }));
-        localStorage.setItem(LS_KEYS.mastered, JSON.stringify({
+        localStorage.setItem(levelStorageKey('mastered'), JSON.stringify({
           learnedVocab: state.learnedVocab,
           learnedVerbs: state.learnedVerbs,
+          learnedPhrases: state.learnedPhrases,
         }));
-        localStorage.setItem(LS_KEYS.examScores, JSON.stringify(state.examBestScores));
+        localStorage.setItem(levelStorageKey('examScores'), JSON.stringify(state.examBestScores));
       } catch (e) { /* Ignore */ }
     }
 
@@ -3056,15 +3234,134 @@
     // =========================================================================
     // 7. APPLY DOCUMENT DIRECTION, PALETTE, DARK MODE & HEADER TEXT
     // =========================================================================
+    function getSavedCourseResume() {
+      try {
+        const preferred = localStorage.getItem(LS_KEYS.lastLevel);
+        const levels = preferred === 'A1' || preferred === 'A2'
+          ? [preferred, preferred === 'A1' ? 'A2' : 'A1']
+          : ['A1', 'A2'];
+        for (const level of levels) {
+          const prefix = level === 'A1' ? 'nl_a1_pro_' : 'nl_a2_pro_';
+          const lessonId = localStorage.getItem(`${prefix}lesson`);
+          const availableLessons = level === 'A1' ? A1_CONTENT.lessons : A2_LESSONS;
+          const validLesson = availableLessons.some((lesson) => lesson.id === lessonId);
+          const progress = JSON.parse(localStorage.getItem(`${prefix}progress`) || '{}');
+          const mastered = JSON.parse(localStorage.getItem(`${prefix}mastered`) || '{}');
+          const scores = JSON.parse(localStorage.getItem(`${prefix}exam_scores`) || '{}');
+          const hasActivity = [
+            progress.answers, progress.studied, progress.a1ExamAnswers,
+            progress.a1WordOrderAnswers, mastered.learnedVocab,
+            mastered.learnedVerbs, mastered.learnedPhrases, scores,
+          ].some((items) => items && typeof items === 'object' && Object.keys(items).length > 0);
+          if (validLesson || hasActivity) {
+            return { level, lessonId: validLesson ? lessonId : availableLessons[0]?.id };
+          }
+        }
+      } catch (e) { /* Ignore storage issues */ }
+      return null;
+    }
+
+    function renderLevelWelcome() {
+      const isEnglish = state.lang === 'en';
+      const copy = isEnglish ? {
+        brand: 'Nederlands • Learn Dutch',
+        title: 'Welcome to your Dutch learning journey',
+        subtitle: 'Choose your Dutch level',
+        a1Kicker: '🌱 Beginner',
+        a1Tagline: 'Start with the basics',
+        a1Description: 'Learn introductions, school, home, food, health, clothes, travel, and hobbies. Lessons use the present tense and regular verbs only, with no past tense.',
+        a1Tense: 'Present tense and regular verbs only. No past tense.',
+        a1Themes: '📚 8 themes',
+        a1Phrases: `💬 ${A1_CONTENT.dailyPhrases.length} phrases · ${A1_CONTENT.dialogues?.length || 0} dialogues`,
+        a1Source: '📖 Based on TaalCompleet A1',
+        a1Cta: 'Start A1',
+        a2Kicker: '🚀 Next level',
+        a2Tagline: 'Build your Dutch skills',
+        a2Description: 'Continue learning grammar, vocabulary, verbs, and take interactive exams in the A2 learning platform.',
+        a2Lessons: '📚 47 lessons',
+        a2Words: '📖 184 words',
+        a2Exams: '📝 Interactive exams',
+        a2Cta: 'Start A2',
+        footer: 'You can change your level later using the level button at the top of the page.',
+        arrow: '→',
+      } : {
+        brand: 'Nederlands • تعلم الهولندية',
+        title: 'مرحباً بك في رحلة تعلم الهولندية',
+        subtitle: 'اختر مستوى اللغة الهولندية',
+        a1Kicker: '🌱 للمبتدئين',
+        a1Tagline: 'ابدأ بالأساسيات',
+        a1Description: 'تعلم التعارف والمدرسة والسكن والطعام والصحة والملابس والسفر والهوايات. أمثلة وتمارين للمضارع بأفعال منتظمة فقط، بلا زمن الماضي.',
+        a1Tense: 'المضارع والأفعال المنتظمة فقط، دون الماضي.',
+        a1Themes: '📚 8 محاور',
+        a1Phrases: `💬 ${A1_CONTENT.dailyPhrases.length} عبارة · ${A1_CONTENT.dialogues?.length || 0} حوار`,
+        a1Source: '📖 من كتاب TaalCompleet A1',
+        a1Cta: 'ابدأ مستوى A1',
+        a2Kicker: '🚀 المستوى التالي',
+        a2Tagline: 'واصل تطوير مهاراتك في الهولندية',
+        a2Description: 'تابع القواعد والمفردات والأفعال والامتحانات التفاعلية في المنصة الحالية للمستوى الثاني.',
+        a2Lessons: '📚 47 درساً',
+        a2Words: '📖 184 كلمة',
+        a2Exams: '📝 امتحانات تفاعلية',
+        a2Cta: 'ابدأ مستوى A2',
+        footer: 'يمكنك تغيير المستوى لاحقاً والعودة إلى اختيار المستوى من أعلى الصفحة.',
+        arrow: '←',
+      };
+      const textById = {
+        'welcome-brand': copy.brand,
+        'welcome-title': copy.title,
+        'welcome-subtitle': copy.subtitle,
+        'welcome-a1-kicker': copy.a1Kicker,
+        'welcome-a1-tagline': copy.a1Tagline,
+        'welcome-a1-description': copy.a1Description,
+        'welcome-a1-tense': copy.a1Tense,
+        'welcome-a1-theme-badge': copy.a1Themes,
+        'welcome-a1-phrases-badge': copy.a1Phrases,
+        'welcome-a1-source-badge': copy.a1Source,
+        'welcome-a2-kicker': copy.a2Kicker,
+        'welcome-a2-tagline': copy.a2Tagline,
+        'welcome-a2-description': copy.a2Description,
+        'welcome-a2-lessons-badge': copy.a2Lessons,
+        'welcome-a2-vocab-badge': copy.a2Words,
+        'welcome-a2-exams-badge': copy.a2Exams,
+        'welcome-footer': copy.footer,
+      };
+      Object.entries(textById).forEach(([id, value]) => {
+        const element = document.getElementById(id);
+        if (element) element.textContent = value;
+      });
+      const tenseNote = document.getElementById('welcome-a1-tense');
+      if (tenseNote) tenseNote.dir = isEnglish ? 'ltr' : 'rtl';
+      const a1Cta = document.getElementById('welcome-a1-cta');
+      const a2Cta = document.getElementById('welcome-a2-cta');
+      if (a1Cta) a1Cta.innerHTML = `${copy.a1Cta} <span>${copy.arrow}</span>`;
+      if (a2Cta) a2Cta.innerHTML = `${copy.a2Cta} <span>${copy.arrow}</span>`;
+      const resume = getSavedCourseResume();
+      const resumeWrap = document.getElementById('welcome-continue-wrap');
+      const resumeBtn = document.getElementById('welcome-continue-btn');
+      if (resumeWrap && resumeBtn) {
+        resumeWrap.hidden = !resume;
+        if (resume) resumeBtn.textContent = isEnglish
+          ? `▶ Continue ${resume.level} · ${resume.lessonId}`
+          : `▶ متابعة ${resume.level} · الدرس ${resume.lessonId}`;
+      }
+    }
+
     function applyDocumentSettings() {
       const root = document.documentElement;
+      const isA1 = state.level === 'A1';
       root.lang = state.lang;
       root.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+      renderLevelWelcome();
       root.setAttribute('data-palette', state.palette);
       root.setAttribute('data-dark', state.dark ? 'true' : 'false');
       root.classList.toggle('dark', state.dark);
       root.style.fontSize = `${FONT_SIZES[state.fontIdx]}%`;
-      document.title = t().pageTitle;
+      const welcomeIsOpen = document.getElementById('site-app')?.hidden;
+      document.title = welcomeIsOpen
+        ? (state.lang === 'ar' ? 'Nederlands A1 + A2 — تعلم الهولندية' : 'Nederlands A1 + A2 — Learn Dutch')
+        : isA1
+          ? (state.lang === 'ar' ? 'Nederlands A1 — تعلم الهولندية للمبتدئين' : 'Nederlands A1 — Dutch for Beginners')
+          : t().pageTitle;
 
       // Update language switcher buttons
       const arBtn = document.getElementById('lang-btn-ar');
@@ -3077,6 +3374,24 @@
           state.lang === 'en' ? 'bg-white text-slate-900 shadow-sm' : 'text-white/85 hover:bg-white/15'
         }`;
       }
+      const welcomeArBtn = document.getElementById('welcome-lang-btn-ar');
+      const welcomeEnBtn = document.getElementById('welcome-lang-btn-en');
+      const welcomeLangSwitcher = document.getElementById('welcome-lang-switcher');
+      if (welcomeArBtn && welcomeEnBtn) {
+        welcomeArBtn.className = `px-3 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer ${
+          state.lang === 'ar' ? 'btn-primary shadow-sm' : 'text-muted-c hover:opacity-80'
+        }`;
+        welcomeEnBtn.className = `px-3 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer font-latin ${
+          state.lang === 'en' ? 'btn-primary shadow-sm' : 'text-muted-c hover:opacity-80'
+        }`;
+        welcomeArBtn.setAttribute('aria-pressed', String(state.lang === 'ar'));
+        welcomeEnBtn.setAttribute('aria-pressed', String(state.lang === 'en'));
+      }
+      if (welcomeLangSwitcher) welcomeLangSwitcher.setAttribute('aria-label', state.lang === 'ar' ? 'اختر لغة الواجهة' : 'Choose interface language');
+      const grammarSummary = document.getElementById('grammar-controls-summary');
+      if (grammarSummary) grammarSummary.firstElementChild.textContent = state.lang === 'ar'
+        ? '⚙️ خيارات عرض الدرس'
+        : '⚙️ Lesson display options';
 
       // Update font size controls
       const fDec = document.getElementById('font-dec-btn');
@@ -3099,16 +3414,24 @@
       // Header texts
       document.getElementById('palette-label').textContent = t().paletteLabel;
       document.getElementById('dark-mode-btn').textContent = state.dark ? t().lightBtn : t().darkBtn;
-      document.getElementById('hero-pill-text').textContent = t().heroPill;
-      document.getElementById('hero-title').innerHTML = t().heroTitle;
-      document.getElementById('hero-subtitle').textContent = t().heroSubtitle;
+      const levelSwitchBtn = document.getElementById('level-switch-btn');
+      if (levelSwitchBtn) levelSwitchBtn.textContent = state.lang === 'ar' ? '🔄 تغيير المستوى (A1/A2)' : '🔄 Change level (A1/A2)';
+      document.getElementById('hero-pill-text').textContent = isA1
+        ? (state.lang === 'ar' ? `16 درساً • 64 كلمة • 26 عبارة • ${A1_CONTENT.dialogues?.length || 0} حوار • 8 محاور` : `16 lessons • 64 words • 26 phrases • ${A1_CONTENT.dialogues?.length || 0} dialogues • 8 themes`)
+        : t().heroPill;
+      document.getElementById('hero-title').innerHTML = isA1 ? 'Nederlands A1' : t().heroTitle;
+      document.getElementById('hero-subtitle').textContent = isA1
+        ? (state.lang === 'ar' ? 'تعلم الهولندية للمبتدئين — من كتاب TaalCompleet A1' : 'Dutch for beginners — based on TaalCompleet A1')
+        : t().heroSubtitle;
       document.getElementById('progress-title').textContent = t().progressTitle;
       document.getElementById('reset-all-btn').textContent = t().resetAll;
 
       // Global search placeholder & clear button alignment
       const gSearch = document.getElementById('global-search');
       const gClear = document.getElementById('clear-search-btn');
-      if (gSearch) gSearch.placeholder = t().searchPlaceholder;
+      if (gSearch) gSearch.placeholder = isA1
+        ? (state.lang === 'ar' ? '🔍 ابحث في قواعد A1 والكلمات والعبارات اليومية...' : '🔍 Search A1 grammar, words, and daily phrases...')
+        : t().searchPlaceholder;
       if (gClear) {
         gClear.classList.remove('left-2', 'right-2');
         gClear.classList.add(state.lang === 'ar' ? 'left-2' : 'right-2');
@@ -3116,7 +3439,9 @@
 
       // Footer
       document.getElementById('footer-credit').innerHTML = t().footerCredit;
-      document.getElementById('footer-sub').textContent = t().footerSub;
+      document.getElementById('footer-sub').textContent = isA1
+        ? (state.lang === 'ar' ? 'منهج A1 من TaalCompleet — 16 درساً + 64 كلمة + 26 عبارة يومية' : 'TaalCompleet A1 — 16 lessons + 64 words + 26 daily phrases')
+        : t().footerSub;
     }
 
     // =========================================================================
@@ -3137,8 +3462,12 @@
       if (quizEl) quizEl.textContent = `${correctCount}/${TOTAL_QUESTIONS} ✓`;
       if (barEl) barEl.style.width = `${pct}%`;
       if (statusEl) {
-        if (pct === 0) statusEl.textContent = t().progressStart;
-        else if (pct >= 100) statusEl.textContent = t().progressDone;
+        if (pct === 0) statusEl.textContent = state.level === 'A1'
+          ? (state.lang === 'ar' ? 'ابدأ بدراسة قواعد وكلمات وعبارات A1' : 'Start studying A1 grammar, words, and phrases')
+          : t().progressStart;
+        else if (pct >= 100) statusEl.textContent = state.level === 'A1'
+          ? (state.lang === 'ar' ? 'أحسنت! أكملت دروس قواعد A1.' : 'Great work! You completed the A1 grammar lessons.')
+          : t().progressDone;
         else statusEl.textContent = t().progressPct(pct);
       }
     }
@@ -3152,12 +3481,15 @@
       const studiedCount = LESSONS.filter((l) => !!state.studied[l.id]).length;
       const learnedVocabCount = VOCABULARY.filter((v) => !!state.learnedVocab[v.id]).length;
       const learnedVerbsCount = IRREGULAR_VERBS.filter((v) => !!state.learnedVerbs[v.id]).length;
-      const passedExamsCount = EXAMS.filter((ex) => (state.examBestScores[ex.thema] || 0) >= 60).length;
+      const learnedPhrasesCount = A1_CONTENT.dailyPhrases.filter((p) => !!state.learnedPhrases[p.id]).length;
+      const passedExamsCount = state.level === 'A1'
+        ? (getA1ExamScore().pct >= 60 ? 1 : 0)
+        : EXAMS.filter((ex) => (state.examBestScores[ex.thema] || 0) >= 60).length;
 
       const sections = [
         { id: 'grammar', label: t().secGrammar, badge: `${studiedCount}/${TOTAL_LESSONS}` },
         { id: 'vocab', label: t().secVocab, badge: `${learnedVocabCount}/${VOCABULARY.length}` },
-        { id: 'verbs', label: t().secVerbs, badge: `${learnedVerbsCount}/${IRREGULAR_VERBS.length}` },
+        { id: 'verbs', label: state.level === 'A1' ? t().secDaily : t().secVerbs, badge: state.level === 'A1' ? `${learnedPhrasesCount}/${A1_CONTENT.dailyPhrases.length}` : `${learnedVerbsCount}/${IRREGULAR_VERBS.length}` },
         { id: 'exams', label: t().secExams, badge: `${passedExamsCount}/${EXAMS.length}` },
       ];
 
@@ -3184,6 +3516,8 @@
       if (grammarWrap) {
         grammarWrap.classList.toggle('hidden', state.activeSection !== 'grammar');
       }
+      const grammarDetails = document.getElementById('grammar-controls-details');
+      if (grammarDetails) grammarDetails.classList.toggle('hidden', state.activeSection !== 'grammar');
 
       if (state.activeSection !== 'grammar') return;
 
@@ -3231,7 +3565,13 @@
 
     function renderThemeNav() {
       const nav = document.getElementById('theme-nav');
-      if (!nav || state.activeSection !== 'grammar') return;
+      if (!nav) return;
+      const isVisible = state.activeSection === 'grammar';
+      nav.classList.toggle('hidden', !isVisible);
+      if (!isVisible) {
+        nav.innerHTML = '';
+        return;
+      }
 
       nav.innerHTML = THEMES.map((th) => {
         const active = state.activeTheme === th.id;
@@ -3255,6 +3595,41 @@
                 ? (active ? 'bg-emerald-300 text-emerald-950' : 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300')
                 : (active ? 'bg-white/20 text-white' : 'surface-subtle text-muted-c')
             }">${doneCount}/${themeLessons.length}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderExamThemeNav() {
+      const nav = document.getElementById('exam-theme-nav');
+      if (!nav) return;
+      const isVisible = state.activeSection === 'exams' && state.level === 'A2';
+      nav.classList.toggle('hidden', !isVisible);
+      if (!isVisible) {
+        nav.innerHTML = '';
+        return;
+      }
+
+      nav.innerHTML = EXAMS.map((ex) => {
+        const active = ex.thema === state.activeExamThema;
+        const best = state.examBestScores[ex.thema];
+        const badge = best !== undefined
+          ? `<span class="font-latin text-[10px] px-1.5 py-0.5 rounded-full font-extrabold ${
+              best >= 60
+                ? (active ? 'bg-emerald-300 text-emerald-950' : 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300')
+                : (active ? 'bg-amber-300 text-amber-950' : 'bg-amber-500/20 text-amber-700 dark:text-amber-300')
+            }">${best}%${best >= 60 ? ' ✓' : ''}</span>`
+          : '';
+        return `
+          <button
+            type="button"
+            onclick="selectExamThema(${ex.thema})"
+            class="px-3 py-1.5 rounded-2xl text-xs font-extrabold transition flex items-center gap-1.5 cursor-pointer border ${
+              active ? 'btn-primary shadow-md' : 'surface-card hover:opacity-85'
+            }"
+          >
+            <span class="font-latin">Toets ${ex.thema}</span>
+            ${badge}
           </button>
         `;
       }).join('');
@@ -3366,11 +3741,13 @@
         return;
       }
       if (state.activeSection === 'verbs') {
-        renderIrregularVerbsView(container);
+        if (state.level === 'A1') renderDailyPhrasesView(container);
+        else renderIrregularVerbsView(container);
         return;
       }
       if (state.activeSection === 'exams') {
-        renderExamsView(container);
+        if (state.level === 'A1') renderA1ExamView(container);
+        else renderExamsView(container);
         return;
       }
       renderGrammarLessonView(container);
@@ -3392,6 +3769,9 @@
       const subtitle = state.lang === 'ar' ? lesson.subtitleAr : lesson.subtitleEn;
       const ruleHtml = state.lang === 'ar' ? lesson.ruleAr : lesson.ruleEn;
       const tipText = state.lang === 'ar' ? lesson.tipAr : lesson.tipEn;
+      const examTipTitle = state.level === 'A1'
+        ? (state.lang === 'ar' ? '💡 تلميح للمستوى A1:' : '💡 A1 learning tip:')
+        : t().examTipTitle;
       const themeLabel = state.lang === 'ar' ? th.ar : th.en;
 
       // Optional visual frequency scale for Lesson 7.14
@@ -3418,6 +3798,25 @@
           </div>
         `
         : '';
+
+      const numbersHtml = lesson.numbers?.length ? `
+        <section class="surface-card rounded-3xl shadow-sm p-5 sm:p-6 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base sm:text-lg font-black">${state.lang === 'ar' ? 'الأرقام من 0 إلى 20' : 'Numbers 0–20'}</h3>
+            <span class="text-xs text-muted-c font-bold">${state.lang === 'ar' ? 'اضغط على الرقم لسماع نطقه' : 'Tap a number to hear it'}</span>
+          </div>
+          <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+            ${lesson.numbers.map((item) => `
+              <button type="button" data-tts="${escapeHtml(item.nl)}" class="surface-subtle rounded-xl p-2.5 text-center hover:opacity-85 transition cursor-pointer">
+                <span class="block font-latin text-[11px] font-black text-muted-c">${item.number} · 🔊</span>
+                <span dir="ltr" class="block font-latin text-sm font-extrabold mt-1">${escapeHtml(item.nl)}</span>
+                ${state.lang === 'ar' && state.showAr ? `<span class="block text-[10px] font-semibold text-muted-c mt-0.5">${escapeHtml(item.ar)}</span>` : ''}
+                ${state.showEn ? `<span dir="ltr" class="block font-latin text-[10px] font-semibold text-muted-c mt-0.5">${escapeHtml(item.en)}</span>` : ''}
+              </button>
+            `).join('')}
+          </div>
+        </section>
+      ` : '';
 
       // Color-coded examples
       const examplesHtml = lesson.examples.map((ex) => `
@@ -3505,6 +3904,7 @@
                   <span class="badge-primary px-2.5 py-0.5 rounded-full font-latin">Abc ${lesson.id}</span>
                   <span class="surface-subtle px-2.5 py-0.5 rounded-full text-muted-c">${th.icon} <span class="font-latin">${th.title}</span> (${themeLabel})</span>
                   ${passed ? `<span class="bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35 px-2.5 py-0.5 rounded-full">${t().quizPassedBadge}</span>` : ''}
+                  ${lesson.sourcePage ? `<span class="surface-subtle px-2.5 py-0.5 rounded-full text-muted-c">${state.lang === 'ar' ? 'المصدر' : 'Source'}: ${A1_CONTENT.source}, p. ${lesson.sourcePage}</span>` : ''}
                 </div>
                 <h2 dir="ltr" class="font-latin text-xl sm:text-2xl font-black text-left" style="color: var(--primary);">${escapeHtml(lesson.title)}</h2>
                 <p class="text-sm sm:text-base font-extrabold text-body-c">${escapeHtml(subtitle)}</p>
@@ -3524,10 +3924,11 @@
             </div>
 
             ${freqHtml}
+            ${numbersHtml}
 
             <!-- Exam Tip Box -->
             <div class="rounded-2xl p-4 border space-y-1" style="background: var(--tip-bg); border-color: var(--tip-border);">
-              <div class="text-xs sm:text-sm font-black" style="color: var(--tip-title);">${t().examTipTitle}</div>
+              <div class="text-xs sm:text-sm font-black" style="color: var(--tip-title);">${examTipTitle}</div>
               <p class="lesson-rich-text text-xs sm:text-sm font-semibold leading-relaxed" style="color: var(--tip-text);">${tipText}</p>
             </div>
           </div>
@@ -3797,8 +4198,8 @@
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div class="space-y-1">
                 <div class="inline-flex items-center gap-2 badge-primary text-xs font-extrabold px-3 py-1 rounded-full">${t().vocabBadge(VOCABULARY.length)}</div>
-                <h2 class="text-xl sm:text-2xl font-black">${t().vocabHeading}</h2>
-                <p class="text-xs sm:text-sm text-muted-c font-semibold">${t().vocabSub}</p>
+                <h2 class="text-xl sm:text-2xl font-black">${state.level === 'A1' ? (state.lang === 'ar' ? 'كلمات أساسية — TaalCompleet A1' : 'Core vocabulary — TaalCompleet A1') : t().vocabHeading}</h2>
+                <p class="text-xs sm:text-sm text-muted-c font-semibold">${state.level === 'A1' ? (state.lang === 'ar' ? 'كلمات من محاور الكتاب مع أمثلة بسيطة ونطق صوتي.' : 'Words from the textbook themes with simple examples and audio.') : t().vocabSub}</p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
                 <span class="badge-primary px-3 py-1.5 rounded-2xl text-xs font-extrabold">${t().learnedCount(learnedCount, VOCABULARY.length)}</span>
@@ -3852,6 +4253,223 @@
           ref.setSelectionRange(ref.value.length, ref.value.length);
         }
       });
+    }
+
+    function renderDailyPhrasesView(container) {
+      const q = state.phraseSearch.trim().toLowerCase();
+      const list = A1_CONTENT.dailyPhrases.filter((item) => {
+        if (state.phraseThema !== 'all' && item.thema !== Number(state.phraseThema)) return false;
+        if (!q) return true;
+        return [item.phrase, item.ar, item.en, item.example, item.categoryAr, item.categoryEn]
+          .some((value) => String(value).toLowerCase().includes(q));
+      });
+      const learnedCount = A1_CONTENT.dailyPhrases.filter((item) => !!state.learnedPhrases[item.id]).length;
+      const themeFilters = [
+        `<button type="button" onclick="setPhraseTheme('all')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border ${state.phraseThema === 'all' ? 'btn-primary' : 'surface-subtle'}">${t().filterAll}</button>`,
+        ...THEMES.map((theme) => `<button type="button" onclick="setPhraseTheme(${theme.id})" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border ${Number(state.phraseThema) === theme.id ? 'btn-primary' : 'surface-subtle'}">${theme.icon} T${theme.id}</button>`),
+      ].join('');
+      const selectedDialogue = (A1_CONTENT.dialogues || []).find((item) =>
+        state.phraseThema === 'all' ? item.thema === 1 : item.thema === Number(state.phraseThema)
+      );
+      const dialogueHtml = selectedDialogue ? `
+        <section class="surface-card rounded-3xl shadow-sm p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <span class="badge-primary inline-flex rounded-full px-3 py-1 text-xs font-extrabold">🎭 ${state.lang === 'ar' ? 'حوار استماع' : 'Listening dialogue'}</span>
+              <h3 class="text-lg sm:text-xl font-black mt-2">${THEMES[selectedDialogue.thema - 1].icon} ${state.lang === 'ar' ? escapeHtml(selectedDialogue.titleAr) : escapeHtml(selectedDialogue.titleEn)}</h3>
+              <p class="text-xs font-semibold text-muted-c mt-1">${state.lang === 'ar' ? 'استمع أولاً، ثم افتح النص. اختر محوراً آخر لتغيير الموقف.' : 'Listen first, then reveal the transcript. Choose another theme above to change the situation.'}</p>
+            </div>
+            <button type="button" data-tts="${escapeHtml(selectedDialogue.lines.map((line) => line.nl).join(' '))}" class="btn-primary inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-extrabold cursor-pointer">🎧 ${state.lang === 'ar' ? 'استمع للحوار' : 'Listen to dialogue'}</button>
+          </div>
+          <details class="surface-subtle rounded-2xl p-4">
+            <summary class="text-sm font-extrabold cursor-pointer">${state.lang === 'ar' ? '📖 عرض نص الحوار والترجمة' : '📖 Reveal transcript and translation'}</summary>
+            <div class="grid gap-2 mt-4">
+              ${selectedDialogue.lines.map((line) => `
+                <div class="surface-card rounded-xl p-3 flex items-start justify-between gap-3">
+                  <div class="min-w-0 space-y-1">
+                    <p dir="ltr" class="font-latin text-sm font-extrabold text-left"><span class="badge-primary inline-block rounded px-1.5 py-0.5 me-1">${escapeHtml(line.speaker)}</span>${escapeHtml(line.nl)}</p>
+                    ${state.lang === 'ar' ? `<p class="text-xs font-semibold text-body-c">${escapeHtml(line.ar)}</p>` : ''}
+                    <p dir="ltr" class="font-latin text-xs font-semibold text-muted-c text-left">${escapeHtml(line.en)}</p>
+                  </div>
+                  <button type="button" data-tts="${escapeHtml(line.nl)}" class="shrink-0 rounded-lg badge-primary px-2.5 py-1.5 text-xs font-bold cursor-pointer" aria-label="${state.lang === 'ar' ? 'استمع إلى الجملة' : 'Listen to sentence'}">🔊</button>
+                </div>
+              `).join('')}
+            </div>
+          </details>
+        </section>
+      ` : '';
+      const cards = list.length ? list.map((item) => `
+        <article class="surface-card rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <span class="badge-primary rounded-full px-2.5 py-0.5 text-[10px] font-extrabold">${THEMES[item.thema - 1].icon} ${state.lang === 'ar' ? escapeHtml(item.categoryAr) : escapeHtml(item.categoryEn)}</span>
+                <span class="surface-subtle rounded-full px-2.5 py-0.5 text-[10px] font-bold text-muted-c">${state.lang === 'ar' ? 'المصدر' : 'Source'}: p. ${item.sourcePage}</span>
+              </div>
+              <h3 dir="ltr" class="font-latin text-base sm:text-lg font-black text-left" style="color: var(--primary);">${escapeHtml(item.phrase)}</h3>
+            </div>
+            <button type="button" data-tts="${escapeHtml(item.phrase)}" class="shrink-0 rounded-xl badge-primary px-3 py-2 text-sm font-bold cursor-pointer" aria-label="${t().listenBtn}">🔊</button>
+          </div>
+          ${state.lang === 'ar' ? `<p class="text-sm font-bold text-body-c">🇸🇦 ${escapeHtml(item.ar)}</p>` : ''}
+          <p dir="ltr" class="font-latin text-xs sm:text-sm font-semibold text-muted-c text-left">🇬🇧 ${escapeHtml(item.en)}</p>
+          <div class="surface-subtle rounded-xl p-3">
+            <p dir="ltr" class="font-latin text-sm font-bold text-left">${escapeHtml(item.example)}</p>
+            ${state.lang === 'ar' ? `<p class="text-xs font-semibold text-body-c mt-1">${escapeHtml(item.exampleAr)}</p>` : ''}
+            <p dir="ltr" class="font-latin text-[11px] font-semibold text-muted-c text-left mt-1">${escapeHtml(item.exampleEn)}</p>
+          </div>
+          <button type="button" onclick="toggleLearnedPhrase('${item.id}')" class="self-end px-3 py-1.5 rounded-xl text-xs font-extrabold border ${state.learnedPhrases[item.id] ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border-emerald-500/40' : 'surface-subtle'}">${state.learnedPhrases[item.id] ? '✅ ' + t().learnedBtn : '○ ' + t().unlearnedBtn}</button>
+        </article>
+      `).join('') : `<div class="surface-card rounded-2xl p-8 text-center text-sm font-bold text-muted-c">${t().vocabEmpty}</div>`;
+
+      container.innerHTML = `
+        <div class="animate-fade space-y-5">
+          <header class="surface-card rounded-3xl shadow-sm p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="badge-primary inline-flex rounded-full px-3 py-1 text-xs font-extrabold">💬 ${A1_CONTENT.dailyPhrases.length} ${state.lang === 'ar' ? 'عبارة عملية' : 'useful phrases'}</span>
+                  <span class="badge-primary inline-flex rounded-full px-3 py-1 text-xs font-extrabold">🎭 ${(A1_CONTENT.dialogues || []).length} ${state.lang === 'ar' ? 'حوارات' : 'dialogues'}</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-black mt-2">${state.lang === 'ar' ? 'كلمات وجمل من الحياة اليومية' : 'Everyday words and phrases'}</h2>
+                <p class="text-xs sm:text-sm text-muted-c font-semibold mt-1">${state.lang === 'ar' ? 'عبارات قصيرة من موضوعات كتاب TaalCompleet A1 مع ترجمة ونطق.' : 'Short phrases from the TaalCompleet A1 themes, with translations and audio.'}</p>
+              </div>
+              <span class="badge-primary px-3 py-1.5 rounded-2xl text-xs font-extrabold">${t().learnedCount(learnedCount, A1_CONTENT.dailyPhrases.length)}</span>
+            </div>
+            <input id="phrase-search-input" type="search" value="${escapeHtml(state.phraseSearch)}" placeholder="${state.lang === 'ar' ? 'ابحث بالهولندية أو العربية أو الإنجليزية...' : 'Search in Dutch, Arabic, or English...'}" class="w-full rounded-2xl surface-subtle px-4 py-2.5 text-xs sm:text-sm font-bold focus:outline-none focus:ring-2" style="color:var(--text-main);" />
+            <div class="flex flex-wrap gap-1.5">${themeFilters}</div>
+            <p class="text-xs font-bold text-muted-c">${t().showingCount(list.length, A1_CONTENT.dailyPhrases.length)}</p>
+          </header>
+          ${dialogueHtml}
+          <div class="grid md:grid-cols-2 gap-3">${cards}</div>
+        </div>`;
+
+      const input = document.getElementById('phrase-search-input');
+      input.addEventListener('input', (event) => {
+        state.phraseSearch = event.target.value;
+        renderMainContent();
+        const nextInput = document.getElementById('phrase-search-input');
+        nextInput.focus();
+        nextInput.setSelectionRange(nextInput.value.length, nextInput.value.length);
+      });
+    }
+
+    function getA1ExamScore() {
+      const questions = A1_CONTENT.examQuestions;
+      const wordOrderItems = A1_CONTENT.wordOrder || [];
+      const quizScore = questions.reduce((total, question, index) => total + (state.a1ExamAnswers[index] === question.ans ? 1 : 0), 0);
+      const wordOrderScore = wordOrderItems.reduce((total, _item, index) => total + (state.a1WordOrderChecked[index] === true ? 1 : 0), 0);
+      const score = quizScore + wordOrderScore;
+      const total = questions.length + wordOrderItems.length;
+      return { score, total, pct: total ? Math.round((score / total) * 100) : 0 };
+    }
+
+    function answerA1Exam(questionIndex, optionIndex) {
+      state.a1ExamAnswers[questionIndex] = optionIndex;
+      saveState();
+      renderLegendAndToggles();
+      renderMainContent();
+    }
+
+    function resetA1Exam() {
+      state.a1ExamAnswers = {};
+      state.a1WordOrderAnswers = {};
+      state.a1WordOrderChecked = {};
+      saveState();
+      renderLegendAndToggles();
+      renderMainContent();
+    }
+
+    function checkA1WordOrder(index) {
+      const item = (A1_CONTENT.wordOrder || [])[index];
+      const input = document.getElementById(`a1-word-order-${index}`);
+      if (!item || !input) return;
+      if (!input.value.trim()) {
+        showToast(state.lang === 'ar' ? 'اكتب الجملة أولاً.' : 'Type a sentence first.');
+        return;
+      }
+      state.a1WordOrderAnswers[index] = input.value.trim();
+      state.a1WordOrderChecked[index] = normalizeDutch(input.value) === normalizeDutch(item.answer);
+      saveState();
+      renderLegendAndToggles();
+      renderMainContent();
+    }
+
+    function updateA1WordOrderAnswer(index, value) {
+      state.a1WordOrderAnswers[index] = value;
+      delete state.a1WordOrderChecked[index];
+      saveState();
+      const feedback = document.getElementById(`a1-word-order-feedback-${index}`);
+      if (feedback) feedback.innerHTML = '';
+      renderLegendAndToggles();
+    }
+
+    function renderA1ExamView(container) {
+      const result = getA1ExamScore();
+      const questionsHtml = A1_CONTENT.examQuestions.map((question, questionIndex) => {
+        const chosen = state.a1ExamAnswers[questionIndex];
+        const answered = chosen !== undefined;
+        const explanation = state.lang === 'ar' ? question.expAr : question.expEn;
+        return `
+          <article class="rounded-2xl p-4 border space-y-3" style="background:var(--quiz-bg);border-color:var(--border-main);">
+            <h3 class="font-extrabold text-sm sm:text-base">${questionIndex + 1}. ${escapeHtml(state.lang === 'ar' ? question.qAr : question.qEn)}</h3>
+            <div class="grid gap-2">${question.options.map((option, optionIndex) => {
+              let cls = 'surface-card hover:opacity-90';
+              let mark = '';
+              if (answered && optionIndex === question.ans) { cls = 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border-emerald-500'; mark = '✅'; }
+              else if (answered && optionIndex === chosen) { cls = 'bg-rose-500/20 text-rose-700 dark:text-rose-300 border-rose-500'; mark = '❌'; }
+              else if (answered) cls = 'surface-card opacity-55';
+              return `<button type="button" onclick="answerA1Exam(${questionIndex},${optionIndex})" class="w-full text-start px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-bold transition ${cls}"><span class="me-2">${mark || '○'}</span><span dir="ltr" class="font-latin">${escapeHtml(option)}</span></button>`;
+            }).join('')}</div>
+            ${answered ? `<p class="text-xs font-bold text-body-c">${escapeHtml(explanation)}</p>` : ''}
+          </article>`;
+      }).join('');
+      const wordOrderItems = A1_CONTENT.wordOrder || [];
+      const wordOrderHtml = wordOrderItems.map((item, index) => {
+        const checked = Object.prototype.hasOwnProperty.call(state.a1WordOrderChecked, index);
+        const correct = state.a1WordOrderChecked[index] === true;
+        const feedback = checked
+          ? `<p class="text-xs font-extrabold ${correct ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700 dark:text-amber-300'}">${correct
+            ? (state.lang === 'ar' ? '✅ ترتيب صحيح!' : '✅ Correct order!')
+            : `${state.lang === 'ar' ? 'حاول مرة أخرى. الترتيب الصحيح:' : 'Try again. The correct order is:'} <span dir="ltr" class="font-latin">${escapeHtml(item.answer)}</span>`}</p>`
+          : '';
+        return `
+          <article class="surface-card rounded-2xl p-4 sm:p-5 space-y-3">
+            <h3 class="font-extrabold text-sm">${index + 1}. ${state.lang === 'ar' ? 'رتّب الكلمات لتكوين جملة صحيحة.' : 'Put the words in the correct order.'}</h3>
+            <div class="flex flex-wrap gap-1.5" aria-label="${state.lang === 'ar' ? 'كلمات مبعثرة' : 'Scrambled words'}">
+              ${item.words.map((word) => `<span dir="ltr" class="font-latin surface-subtle rounded-lg px-2.5 py-1 text-xs font-bold">${escapeHtml(word)}</span>`).join('')}
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="a1-word-order-${index}" type="text" dir="ltr" spellcheck="false" autocomplete="off" aria-label="${state.lang === 'ar' ? 'إجابة ترتيب الكلمات' : 'Word order answer'}" oninput="updateA1WordOrderAnswer(${index}, this.value)" value="${escapeHtml(state.a1WordOrderAnswers[index] || '')}" placeholder="${state.lang === 'ar' ? 'اكتب الجملة هنا...' : 'Type the sentence here...'}" class="flex-1 rounded-xl surface-subtle px-3 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 font-latin" style="color:var(--text-main);" />
+              <button type="button" onclick="checkA1WordOrder(${index})" class="btn-primary rounded-xl px-4 py-2.5 text-xs font-extrabold">${state.lang === 'ar' ? 'تحقق' : 'Check'}</button>
+            </div>
+            <div id="a1-word-order-feedback-${index}">${feedback}</div>
+          </article>`;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="animate-fade space-y-5">
+          <header class="surface-card rounded-3xl shadow-sm p-5 sm:p-6 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="badge-primary inline-flex rounded-full px-3 py-1 text-xs font-extrabold">📝 ${state.lang === 'ar' ? 'اختبار تدريبي A1' : 'A1 practice quiz'}</span>
+              <h2 class="text-xl sm:text-2xl font-black mt-2">${state.lang === 'ar' ? 'اختبر أساسياتك' : 'Practice the basics'}</h2>
+              <p class="text-xs sm:text-sm text-muted-c font-semibold mt-1">${state.lang === 'ar' ? 'أسئلة قصيرة من محاور الكتاب، باستخدام المضارع والأفعال المنتظمة.' : 'Short questions from the textbook themes, using present tense and regular verbs.'}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="badge-primary rounded-full px-3 py-1.5 text-xs font-extrabold">${t().quizScore(result.score, result.total)}</span>
+              <button type="button" onclick="resetA1Exam()" class="px-3 py-1.5 rounded-xl surface-subtle text-xs font-extrabold">${t().resetQuizBtn}</button>
+            </div>
+          </header>
+          ${result.pct >= 60 ? `<div class="rounded-2xl p-3 text-center bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-extrabold">${state.lang === 'ar' ? 'أحسنت! اجتزت الاختبار.' : 'Well done! You passed the quiz.'} ${result.pct}%</div>` : ''}
+          <div class="grid gap-3">${questionsHtml}</div>
+          <section class="surface-card rounded-3xl shadow-sm p-5 sm:p-6 space-y-4">
+            <div>
+              <span class="badge-primary inline-flex rounded-full px-3 py-1 text-xs font-extrabold">🔤 ${state.lang === 'ar' ? 'تدريب ترتيب الكلمات' : 'Word order practice'}</span>
+              <h2 class="text-lg sm:text-xl font-black mt-2">${state.lang === 'ar' ? 'كوّن الجملة الهولندية' : 'Build the Dutch sentence'}</h2>
+              <p class="text-xs sm:text-sm text-muted-c font-semibold mt-1">${state.lang === 'ar' ? 'استخدم الكلمات المعروضة، وكل الجمل في المضارع.' : 'Use the words shown. All sentences use the present tense.'}</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-3">${wordOrderHtml}</div>
+          </section>
+        </div>`;
     }
 
     // =========================================================================
@@ -4157,31 +4775,6 @@
       const isPlaying = state.examPlayingThema === exam.thema;
       const result = computeExamScore(exam, sess);
 
-      // Exam Theme Selector Bar (always wrapped, shows best score)
-      const examTabsHtml = EXAMS.map((ex) => {
-        const active = ex.thema === exam.thema;
-        const best = state.examBestScores[ex.thema];
-        const badge = best !== undefined
-          ? `<span class="font-latin text-[10px] px-1.5 py-0.5 rounded-full font-extrabold ${
-              best >= 60
-                ? (active ? 'bg-emerald-300 text-emerald-950' : 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300')
-                : (active ? 'bg-amber-300 text-amber-950' : 'bg-amber-500/20 text-amber-700 dark:text-amber-300')
-            }">${best}%${best >= 60 ? ' ✓' : ''}</span>`
-          : '';
-        return `
-          <button
-            type="button"
-            onclick="selectExamThema(${ex.thema})"
-            class="px-3 py-2 rounded-2xl text-xs font-extrabold transition flex items-center gap-1.5 cursor-pointer border ${
-              active ? 'btn-primary shadow-md' : 'surface-card hover:opacity-85'
-            }"
-          >
-            <span class="font-latin">Toets ${ex.thema}</span>
-            ${badge}
-          </button>
-        `;
-      }).join('');
-
       // Helper for rendering MCQ blocks (Parts 1 & 2)
       const renderMcqList = (questions, partKey) => questions.map((q, qIdx) => {
         const chosen = sess[partKey][qIdx];
@@ -4369,11 +4962,6 @@
               <p class="text-xs sm:text-sm text-muted-c font-semibold">${t().examSub}</p>
             </div>
 
-            <!-- Wrapped Toets 1..8 Selector -->
-            <div class="flex flex-wrap items-center gap-2 pt-2 border-t" style="border-color: var(--border-main);">
-              ${examTabsHtml}
-            </div>
-
             <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--border-main);">
               <div>
                 <h3 dir="ltr" class="font-latin text-lg sm:text-xl font-black" style="color: var(--primary);">${escapeHtml(exam.title)}</h3>
@@ -4540,6 +5128,11 @@
         v.ar.includes(q)
       ).slice(0, 5);
 
+      const phraseMatches = state.level === 'A1' ? A1_CONTENT.dailyPhrases.filter((item) =>
+        [item.phrase, item.ar, item.en, item.example, item.categoryAr, item.categoryEn]
+          .some((value) => String(value).toLowerCase().includes(q))
+      ).slice(0, 5) : [];
+
       const rows = [
         ...lessonMatches.map((l) => `
           <button type="button" onclick="jumpToLesson('${l.id}')" class="w-full text-start px-4 py-2.5 hover:opacity-85 flex items-center justify-between gap-2 cursor-pointer">
@@ -4564,6 +5157,15 @@
             <div class="min-w-0">
               <div class="text-xs font-extrabold"><span class="badge-primary px-1.5 py-0.5 rounded font-latin">⚡ ${escapeHtml(v.inf)}</span> <span class="font-latin text-muted-c">${escapeHtml(v.ovtSg)} · ${escapeHtml(v.vd)}</span></div>
               <div class="text-[11px] text-muted-c truncate">${state.lang === 'ar' ? escapeHtml(v.ar) + ' • ' : ''}${escapeHtml(v.en)}</div>
+            </div>
+            <span class="text-xs font-bold shrink-0" style="color: var(--primary);">${t().openLabel}</span>
+          </button>
+        `),
+        ...phraseMatches.map((item) => `
+          <button type="button" onclick="jumpToPhrase('${item.id}')" class="w-full text-start px-4 py-2.5 hover:opacity-85 flex items-center justify-between gap-2 cursor-pointer">
+            <div class="min-w-0">
+              <div dir="ltr" class="font-latin text-xs font-extrabold text-left"><span class="badge-primary px-1.5 py-0.5 rounded">💬 ${escapeHtml(item.phrase)}</span></div>
+              <div class="text-[11px] text-muted-c truncate">${state.lang === 'ar' ? escapeHtml(item.ar) + ' • ' : ''}${escapeHtml(item.en)}</div>
             </div>
             <span class="text-xs font-bold shrink-0" style="color: var(--primary);">${t().openLabel}</span>
           </button>
@@ -4605,6 +5207,36 @@
       saveState();
       applyDocumentSettings();
       showToast(t().fontToast(100));
+    }
+
+    function showLevelWelcome() {
+      saveState();
+      stopExamListening();
+      const destination = new URL(window.location.href);
+      destination.searchParams.delete('level');
+      destination.hash = '';
+      window.location.assign(destination.href);
+    }
+
+    function chooseLevel(level) {
+      const nextLevel = level === 'A1' ? 'A1' : 'A2';
+      if (nextLevel === 'A1' && !A1_CONTENT.lessons.length) {
+        showToast(state.lang === 'ar'
+          ? 'ملف a1-content.js غير موجود بجانب index.html.'
+          : 'a1-content.js must be next to index.html.');
+        return;
+      }
+      saveState();
+      stopExamListening();
+      const destination = new URL(window.location.href);
+      destination.searchParams.set('level', nextLevel);
+      destination.hash = '';
+      window.location.assign(destination.href);
+    }
+
+    function continueLastLevel() {
+      const resume = getSavedCourseResume();
+      if (resume) chooseLevel(resume.level);
     }
 
     function selectSection(sec) {
@@ -4707,6 +5339,20 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function jumpToPhrase(id) {
+      const phrase = A1_CONTENT.dailyPhrases.find((item) => item.id === id);
+      if (!phrase) return;
+      searchResults.classList.add('hidden');
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      state.activeSection = 'verbs';
+      state.phraseThema = 'all';
+      state.phraseSearch = phrase.phrase;
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function toggleStudied(lessonId) {
       state.studied[lessonId] = !state.studied[lessonId];
       saveState();
@@ -4762,6 +5408,17 @@
       renderMainContent();
     }
 
+    function setPhraseTheme(themeId) {
+      state.phraseThema = themeId;
+      renderMainContent();
+    }
+    function toggleLearnedPhrase(id) {
+      state.learnedPhrases[id] = !state.learnedPhrases[id];
+      saveState();
+      renderLegendAndToggles();
+      renderMainContent();
+    }
+
     // Irregular Verbs Handlers
     function setVerbSort(sort) { state.verbSort = sort; renderMainContent(); }
     function setVerbFilter(aux) { state.verbAuxFilter = aux; renderMainContent(); }
@@ -4779,6 +5436,7 @@
       stopExamListening();
       state.activeExamThema = th;
       saveState();
+      renderExamThemeNav();
       renderMainContent();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -4878,6 +5536,7 @@
       if (res.pct > prevBest) state.examBestScores[th] = res.pct;
       saveState();
       renderLegendAndToggles();
+      renderExamThemeNav();
       renderMainContent();
       if (!silent) showToast(t().examGradedToast(res.pct));
     }
@@ -4898,6 +5557,8 @@
       state.studied = {};
       state.learnedVocab = {};
       state.learnedVerbs = {};
+      state.learnedPhrases = {};
+      state.a1ExamAnswers = {};
       state.examBestScores = {};
       state.examState = {};
       saveState();
@@ -4910,6 +5571,7 @@
       renderProgress();
       renderLegendAndToggles();
       renderThemeNav();
+      renderExamThemeNav();
       renderSidebarAndMobileBar();
       renderMainContent();
     }
@@ -4918,8 +5580,22 @@
       window.speechSynthesis.getVoices();
     }
 
+    const requestedLevel = new URLSearchParams(window.location.search).get('level');
+    const hasA1Content = A1_CONTENT.lessons.length > 0;
+    const activeLevel = requestedLevel === 'A1' && hasA1Content ? 'A1' : requestedLevel === 'A2' ? 'A2' : null;
+    setLevelData(activeLevel || 'A2');
+    document.getElementById('level-welcome').hidden = !!activeLevel;
+    document.getElementById('site-app').hidden = !activeLevel;
     loadState();
+    if (!LESSONS.some((lesson) => lesson.id === state.activeLessonId)) state.activeLessonId = LESSONS[0].id;
+    const activeLesson = LESSONS.find((lesson) => lesson.id === state.activeLessonId);
+    state.activeTheme = activeLesson ? activeLesson.thema : 1;
     renderAll();
+    if (requestedLevel === 'A1' && !hasA1Content) {
+      showToast(state.lang === 'ar'
+        ? 'ملف a1-content.js غير موجود بجانب index.html.'
+        : 'a1-content.js must be next to index.html.');
+    }
   </script>
 
   <!-- Firebase Realtime Database: Live Online & Total Visits Counter -->

@@ -1,97 +1,88 @@
-# 🇳🇱 Nederlands A2 Pro — Interactive Dutch A2 Study Platform
+# Nederlands A1 + A2 Pro
 
-**Nederlands A2 Pro** is a modern, lightweight, single-file interactive web application designed to help learners master Dutch at the **CEFR A2 level** and prepare effectively for the **Inburgeringsexamen** (Dutch Civic Integration Exam).
+**Version 1.2 · December 2026**
 
-Built with zero build steps (HTML5, Vanilla JavaScript, Tailwind CSS CDN, Web Speech API, and Firebase Realtime Database), it runs smoothly across mobile, tablet, and desktop browsers and is ready for instant hosting on **GitHub Pages**.
+A free interactive platform for studying Dutch at A1 and A2. Start by choosing a level, then study grammar, vocabulary, everyday phrases, and practice activities in a separate course page.
 
-🔗 **Live Demo:** `https://hatemkobicy.github.io/nederlands-a2-pro/` *(Update this link if your repository uses a different name)*
+[Open the live demo](https://hatemkobicy.github.io/nederlands-a2-pro/)
 
----
+## What's new in version 1.2
 
-## ✨ Key Features
+- Added Arabic and English language selection on the welcome screen.
+- Added a resume button that returns to the last saved course and lesson.
+- Kept the main section navigation visible while scrolling and made grammar display controls collapsible on small screens.
+- Added eight A1 listening dialogues with audio and transcripts that learners can reveal after listening.
+- Added a clickable audio table for Dutch numbers from 0 to 20.
+- Added five A1 sentence word-order exercises; answers and scores are saved with A1 progress.
+- Clarified the A1 use of `bestellen` (“to order”) and the basic order of the subject, verb, time, and place.
 
-### 1. 📚 Grammar & Spelling (`47 Interactive Lessons`)
-* Organized across **8 everyday themes** (*Moving House, The Netherlands, Children & School, Shops & Work, Education & Training, Job Hunting, Working & Safety, The Municipality*).
-* **Semantic Color-Coding:** Visually highlights Subjects, Verbs, Time/Place/Rest, Conjunctions, and Grammar Focus elements (can be toggled ON/OFF).
-* **A2 Exam Tips** included in every lesson.
-* **94 Instant-Feedback Quiz Questions** (2 per lesson) with explanations and automatic completion tracking.
+## Courses
 
-### 2. 📖 Core Vocabulary (`184 Essential A2 Words`)
-* 23 high-frequency words per theme, each paired with a **simple Dutch example sentence** and translations.
-* **Smart Sorting & Filtering:** Sort alphabetically (`A → Z`, automatically ignoring `de/het/een/zich`), by importance (`⭐⭐⭐` → `⭐`), or by theme (`1 → 8`).
-* **Self-Test Mode:** Hide translations to practice active recall and track learned words.
+### A1 — Beginner Dutch
 
-### 3. ⚡ Complete Irregular Verbs (`118 Verbs`)
-* Comprehensive A2 irregular verb reference featuring **Simple Past (singular & plural)**, **Present Perfect** (`hebben` / `zijn` / `both`), and practical example sentences.
-* Toggle between **Card View** and **Table View**, filter by auxiliary verb or theme, and sort by letter, importance, or theme.
+The A1 course follows the eight subject areas in the supplied *TaalCompleet A1* book. It includes:
 
-### 4. 📝 Interactive Practice Exams (`8 Full Theme Exams`)
-* Complete 6-part practice exams for all 8 themes:
-  1. **Listening (*Luisteren*):** Synthesized Dutch audio (`nl-NL`) via Web Speech API with adjustable playback speed (`0.8x` slow / `1.0x` normal) and an optional transcript toggle.
-  2. **Reading (*Lezen*):** Practical Dutch texts, menus, emails, and notices with multiple-choice questions.
-  3. **Grammar Parts 1 & 2:** Interactive fill-in-the-blank exercises with smart answer matching.
-  4. **Writing (*Schrijven*):** Sentence-building prompts with model answers, audio playback, and self-check scoring.
-  5. **Vocabulary (*Woordenschat*):** 10 visual word prompts per theme.
-* Instant percentage scoring, **Geslaagd! (≥ 60%)** pass badge, and persistent best-score tracking.
+- 16 lessons across eight themes, with examples and source page references.
+- 64 vocabulary words and 26 everyday phrases.
+- Eight short dialogues with Dutch audio and revealable translations.
+- A spoken number table from 0 to 20.
+- Eight multiple-choice questions and five sentence-building exercises.
+- Present-tense examples with regular verbs only. The A1 course has no past-tense lessons or irregular-verb section.
 
----
+### A2 — Continuing Dutch
 
-## 🎨 Customization, Accessibility & Live Stats
+The existing A2 course includes:
 
-* **Dual Interface Modes:** Seamlessly switch between **`🇸🇦 Arabic + 🇳🇱 Dutch + 🇬🇧 English` (RTL)** and **`🇬🇧 English + 🇳🇱 Dutch` (LTR)**.
-* **5 Color Palettes + Dark Mode:** Ocean Indigo, Emerald Forest, Royal Purple, Warm Sunset, and Berry Rose — each supporting Light and Dark modes.
-* **Global Font Size Controls:** `A-` / `A` / `A+` (`85%` to `125%`) for comfortable reading on any screen size.
-* **Built-in Dutch Audio (🔊):** Click the speaker button on any example, word, verb, or listening test to hear Dutch pronunciation.
-* **Global Search:** Search instantly across all grammar lessons, vocabulary words, and irregular verbs.
-* **Auto-Save Progress:** Preferences, studied lessons, learned vocabulary/verbs, and best exam scores are saved locally in `localStorage`.
-* **Real-Time Visitor Counter:** Displays live online learners and total visits powered by **Firebase Realtime Database**, with automatic language syncing and offline fallback.
+- 47 grammar lessons across eight everyday themes.
+- 184 vocabulary words with example sentences and translations.
+- A reference of 118 irregular verbs, including past forms and perfect-tense auxiliaries.
+- Eight theme exams covering listening, reading, grammar, writing, and vocabulary.
+- 94 lesson quiz questions with immediate feedback.
 
----
+## Study tools
 
-## 📂 Project Structure
+- Arabic interface with Dutch and English support, or English interface with Dutch; the page switches between RTL and LTR layouts.
+- Dutch text-to-speech pronunciation using the browser's Web Speech API.
+- Search across lessons, vocabulary, phrases, and A2 irregular verbs.
+- Vocabulary sorting, theme filters, and self-test mode.
+- Five color palettes, dark mode, and adjustable font size.
+- Separate saved progress for A1 and A2, including lesson, answers, and learned items.
+- Responsive layout with a compact mobile navigation bar.
+- Optional live visitor counter powered by Firebase Realtime Database.
+
+## Run locally
+
+1. Keep `index.html` and `a1-content.js` in the same folder.
+2. Open `index.html` in a modern browser. No build step or local server is required.
+
+The page uses the Tailwind CSS CDN and browser speech voices, so an internet connection and Dutch voice support may be needed for all features. Course progress is saved in the browser's local storage.
+
+## Deploy on GitHub Pages
+
+1. Push `index.html`, `a1-content.js`, and `README.md` to the repository.
+2. In GitHub, open **Settings → Pages**.
+3. Choose the `main` branch and the root folder, then save.
+4. Open the published Pages URL after deployment completes.
+
+## Project files
 
 ```text
-├── index.html      # Complete standalone web application (HTML + CSS + JS)
-└── README.md       # Project documentation
+├── index.html      # Application, A2 curriculum, interface, and course logic
+├── a1-content.js   # A1 lessons, vocabulary, dialogues, and practice content
+└── README.md       # Project overview and version notes
 ```
 
----
+## Technologies
 
-## 🚀 Getting Started
+- HTML5 and CSS3
+- Tailwind CSS via CDN
+- Vanilla JavaScript
+- Web Speech API for Dutch pronunciation
+- Web Storage API for saved progress
+- Firebase Realtime Database for visitor statistics
 
-### Run Locally
-1. Clone or download this repository:
-   ```bash
-   git clone https://github.com/hatemkobicy/nederlands-a2-pro.git
-   ```
-2. Open `index.html` directly in any modern browser (Chrome, Edge, Safari, or Firefox). No build tools or backend server required.
+## Author
 
-### Deploy on GitHub Pages
-1. Push `index.html` and `README.md` to your GitHub repository.
-2. Go to **Settings** → **Pages**.
-3. Under **Build and deployment** → **Branch**, select `main` and `/ (root)`, then click **Save**.
-4. Your site will be live within ~1 minute at `https://hatemkobicy.github.io/YOUR-REPO-NAME/`.
+Created by **Hatem Kobicy**.
 
----
-
-## 🛠️ Technologies Used
-
-* **HTML5 & CSS3** (CSS custom properties for theming, responsive layout, RTL/LTR support)
-* **Tailwind CSS** (via CDN)
-* **Vanilla JavaScript (ES6+)**
-* **Web Speech API** (`speechSynthesis` for `nl-NL` pronunciation)
-* **Web Storage API** (`localStorage` for offline progress persistence)
-* **Firebase Realtime Database** (for live online & total visit counters)
-
----
-
-## 👤 Author & Contact
-
-Created by **Hatem Kobicy**  
-📧 Email: [HATEM.KOBICY@GMAIL.COM](mailto:HATEM.KOBICY@GMAIL.COM)
-
----
-
-## 📄 License & Purpose
-
-This is an independent, free, non-commercial educational web project created to support self-study learners preparing for the Dutch A2 level and the *Inburgeringsexamen*. Feedback and contributions are always welcome!
+Feedback and suggestions are welcome.
