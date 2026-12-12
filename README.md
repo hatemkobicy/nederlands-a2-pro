@@ -50,19 +50,6 @@ The existing A2 course includes:
 - Responsive layout with a compact mobile navigation bar.
 - Optional live visitor counter powered by Firebase Realtime Database.
 
-## Run locally
-
-1. Keep `index.html` and `a1-content.js` in the same folder.
-2. Open `index.html` in a modern browser. No build step or local server is required.
-
-The page uses the Tailwind CSS CDN and browser speech voices, so an internet connection and Dutch voice support may be needed for all features. Course progress is saved in the browser's local storage.
-
-## Deploy on GitHub Pages
-
-1. Push `index.html`, `a1-content.js`, and `README.md` to the repository.
-2. In GitHub, open **Settings → Pages**.
-3. Choose the `main` branch and the root folder, then save.
-4. Open the published Pages URL after deployment completes.
 
 ## Project files
 
