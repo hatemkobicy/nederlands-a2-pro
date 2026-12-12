@@ -1,10 +1,34 @@
 # Nederlands A1 + A2 Pro
 
-**Version 1.2 · December 2026**
+**Version 1.6 · December 2026**
 
 A free interactive platform for studying Dutch at A1 and A2. Start by choosing a level, then study grammar, vocabulary, everyday phrases, and practice activities in a separate course page.
 
 [Open the live demo](https://hatemkobicy.github.io/nederlands-a2-pro/)
+
+## What's new in version 1.6
+
+- Mobile polish after a full responsive audit (320–1024px): the appearance panel now stays on-screen in both RTL and LTR, tap targets are at least 40px in the main content, and inputs use 16px text to prevent iOS focus zoom.
+- Added creator credit (Hatem Kobicy), email, and a WhatsApp contact button for error reports and suggestions on the level-choice screen and in the footer on every page.
+
+## What's new in version 1.5
+
+- Strengthened A1 to match A2: vocabulary doubled from 64 to 128 words (16 per theme), every word now has a real example sentence, daily phrases grew from 26 to 40, and word-order practice from 5 to 12 sentences with varied subjects.
+- A1 now has one exam per theme (8 exams x 6 questions, 48 total) with a theme selector, best scores, and pass tracking in overall progress, mirroring the A2 exams. Fixed a duplicated vocabulary word and made lesson titles consistently Dutch.
+
+## What's new in version 1.4
+
+- Added a spaced-repetition review section (🔁 المراجعة / Review) covering vocabulary plus A2 irregular verbs or A1 daily phrases. Cards are graded Again / Hard / Good / Easy and rescheduled with growing intervals (10 minutes, 1, 3, 7, 16, then 35 days), with due counts, mastered totals, and a day streak. Marking an item as learned also schedules its first review for tomorrow.
+
+## What's new in version 1.3
+
+- Multiple-choice options are shuffled on every visit and retry, so the correct answer is no longer always in the same place.
+- Overall progress now combines grammar, vocabulary, irregular verbs or daily phrases, and passed exams.
+- Resetting all progress also clears the A1 word-order answers.
+- Appearance controls (font size, colour palette, dark mode) moved behind one ⚙️ button to keep the header focused on learning.
+- Switching between A1 and A2 now happens in place without a page reload.
+- Shareable deep links to a level, section, lesson, or exam, for example `?level=A1#/A1/grammar/A1.3`, plus a copy-link button on every lesson.
+- Added a page description, social preview text, and a site icon.
 
 ## What's new in version 1.2
 

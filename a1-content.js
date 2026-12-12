@@ -167,3 +167,285 @@ window.A1_CONTENT.wordOrder = [
   { words: ["in", "om", "Utrecht.", "uur", "Ik", "negen", "werk"], answer: "Ik werk om negen uur in Utrecht." },
   { words: ["twee", "appels.", "Ik", "bestel"], answer: "Ik bestel twee appels." },
 ];
+
+// ===========================================================================
+// A1 EXPANSION (v1.5): more vocabulary with real example sentences, more
+// daily phrases, more word-order practice, and one exam per theme.
+// Kept as an append block so the original textbook data above stays intact.
+// ===========================================================================
+
+// Fix the duplicated "het boek" (themes 2 and 8) and give weak examples
+// (where the example was just the word itself) a real sentence.
+(function () {
+  const duplicate = window.A1_CONTENT.vocabulary.find((v) => v.id === "a1v63");
+  if (duplicate) {
+    Object.assign(duplicate, {
+      word: "het spel", ar: "اللعبة", en: "game",
+      ex: "Wij spelen een spel.", exAr: "نلعب لعبة.", exEn: "We play a game.",
+    });
+  }
+  const betterExamples = {
+    a1v1: ["Mijn naam is Julia.", "اسمي جوليا.", "My name is Julia."],
+    a1v2: ["De man werkt in Utrecht.", "الرجل يعمل في أوترخت.", "The man works in Utrecht."],
+    a1v3: ["De vrouw woont in Amsterdam.", "المرأة تسكن في أمستردام.", "The woman lives in Amsterdam."],
+    a1v4: ["Het kind speelt in de tuin.", "الطفل يلعب في الحديقة.", "The child plays in the garden."],
+    a1v5: ["Mijn familie woont in Utrecht.", "عائلتي تسكن في أوترخت.", "My family lives in Utrecht."],
+    a1v6: ["De letter A is de eerste letter.", "الحرف A هو الحرف الأول.", "The letter A is the first letter."],
+    a1v7: ["Utrecht is een mooie stad.", "أوترخت مدينة جميلة.", "Utrecht is a beautiful city."],
+    a1v8: ["De Nederlandse taal is leuk.", "اللغة الهولندية ممتعة.", "The Dutch language is fun."],
+    a1v9: ["De school is in de buurt.", "المدرسة في الحي.", "The school is in the neighbourhood."],
+    a1v10: ["De klas is groot.", "الصف كبير.", "The class is big."],
+    a1v11: ["De docent helpt de cursisten.", "المعلّم يساعد الطلاب.", "The teacher helps the students."],
+    a1v12: ["De cursist leert Nederlands.", "الطالب يتعلّم الهولندية.", "The student learns Dutch."],
+    a1v13: ["Ik schrijf met een pen.", "أكتب بقلم.", "I write with a pen."],
+    a1v14: ["Het boek is interessant.", "الكتاب ممتع.", "The book is interesting."],
+    a1v17: ["Het huis is groot en mooi.", "البيت كبير وجميل.", "The house is big and beautiful."],
+    a1v18: ["De kamer is licht.", "الغرفة مضيئة.", "The room is bright."],
+    a1v19: ["Ik kook in de keuken.", "أطبخ في المطبخ.", "I cook in the kitchen."],
+    a1v20: ["De slaapkamer is rustig.", "غرفة النوم هادئة.", "The bedroom is quiet."],
+    a1v21: ["Het boek ligt op de tafel.", "الكتاب على الطاولة.", "The book is on the table."],
+    a1v22: ["De stoel staat bij de tafel.", "الكرسي بجانب الطاولة.", "The chair is next to the table."],
+    a1v23: ["De buurt is rustig en groen.", "الحي هادئ وأخضر.", "The neighbourhood is quiet and green."],
+    a1v24: ["De huur is achthonderd euro.", "الإيجار ثمانمئة يورو.", "The rent is eight hundred euros."],
+    a1v25: ["Ik eet een appel.", "آكل تفاحة.", "I eat an apple."],
+    a1v26: ["Het brood is vers.", "الخبز طازج.", "The bread is fresh."],
+    a1v27: ["Ik drink melk bij het ontbijt.", "أشرب الحليب على الفطور.", "I drink milk at breakfast."],
+    a1v29: ["Ik drink thee zonder suiker.", "أشرب الشاي بدون سكر.", "I drink tea without sugar."],
+    a1v30: ["De groente is gezond.", "الخضار صحية.", "Vegetables are healthy."],
+    a1v31: ["De markt is op zaterdag.", "السوق يوم السبت.", "The market is on Saturday."],
+    a1v33: ["De dokter is vriendelijk.", "الطبيب لطيف.", "The doctor is friendly."],
+    a1v34: ["De apotheek is naast de dokter.", "الصيدلية بجانب الطبيب.", "The pharmacy is next to the doctor."],
+    a1v36: ["Mijn hoofd doet pijn.", "رأسي يؤلمني.", "My head hurts."],
+    a1v37: ["Mijn arm doet pijn.", "ذراعي تؤلمني.", "My arm hurts."],
+    a1v38: ["Ik heb pijn in mijn buik.", "عندي ألم في بطني.", "I have pain in my stomach."],
+    a1v39: ["Mijn knie is dik.", "ركبتي منتفخة.", "My knee is swollen."],
+    a1v42: ["Ik draag een broek.", "أرتدي بنطالاً.", "I wear trousers."],
+    a1v43: ["De schoen is te klein.", "الحذاء صغير جداً.", "The shoe is too small."],
+    a1v44: ["De jurk is rood.", "الفستان أحمر.", "The dress is red."],
+    a1v47: ["De rok is blauw.", "التنورة زرقاء.", "The skirt is blue."],
+    a1v48: ["De winkel is open tot zes uur.", "المتجر مفتوح حتى الساعة السادسة.", "The shop is open until six o'clock."],
+    a1v49: ["De reis duurt twee uur.", "الرحلة تستغرق ساعتين.", "The trip takes two hours."],
+    a1v50: ["De bus komt om acht uur.", "الحافلة تأتي الساعة الثامنة.", "The bus comes at eight o'clock."],
+    a1v51: ["De trein is snel.", "القطار سريع.", "The train is fast."],
+    a1v52: ["Het station is groot.", "المحطة كبيرة.", "The station is big."],
+    a1v57: ["Mijn hobby is voetbal.", "هوايتي كرة القدم.", "My hobby is football."],
+    a1v58: ["Ik luister naar muziek.", "أستمع إلى الموسيقى.", "I listen to music."],
+    a1v59: ["De sport is gezond.", "الرياضة صحية.", "Sport is healthy."],
+    a1v60: ["Het weekend is kort.", "عطلة نهاية الأسبوع قصيرة.", "The weekend is short."],
+    a1v61: ["De club is in de buurt.", "النادي في الحي.", "The club is in the neighbourhood."],
+    a1v62: ["De film is leuk.", "الفيلم ممتع.", "The film is fun."],
+    a1v64: ["De voetbalclub is in de buurt.", "نادي كرة القدم في الحي.", "The football club is in the neighbourhood."],
+  };
+  window.A1_CONTENT.vocabulary.forEach((v) => {
+    const better = betterExamples[v.id];
+    if (better) { v.ex = better[0]; v.exAr = better[1]; v.exEn = better[2]; }
+  });
+  // Consistent Dutch lesson titles (subtitles already carry Arabic/English).
+  const lessonTitles = {
+    "A1.3": "Cijfers en dagen", "A1.4": "In de klas", "A1.5": "Het huis en de kamers",
+    "A1.6": "De buurt en wonen", "A1.7": "Eten en boodschappen", "A1.8": "Prijzen en bestellen",
+    "A1.9": "Het lichaam en gezondheid", "A1.10": "De dokter en de apotheek",
+    "A1.11": "Kleren en kleuren", "A1.12": "Maat en openingstijden",
+    "A1.13": "Het station en de bus", "A1.14": "Tijd en richtingen", "A1.16": "Geen en niet",
+  };
+  window.A1_CONTENT.lessons.forEach((lesson) => {
+    if (lessonTitles[lesson.id]) lesson.title = lessonTitles[lesson.id];
+  });
+})();
+
+// 64 extra A1 words (8 per theme), each with a real example sentence.
+// [word, thema, ar, en, example, exampleAr, exampleEn, importance]
+window.A1_CONTENT.vocabulary.push(...[
+  ["het adres", 1, "العنوان", "address", "Wat is je adres?", "ما عنوانك؟", "What is your address?", 3],
+  ["het telefoonnummer", 1, "رقم الهاتف", "phone number", "Mijn telefoonnummer is 06 12345678.", "رقم هاتفي هو 06 12345678.", "My phone number is 06 12345678.", 3],
+  ["het land", 1, "البلد", "country", "Nederland is een klein land.", "هولندا بلد صغير.", "The Netherlands is a small country.", 2],
+  ["de moeder", 1, "الأم", "mother", "Mijn moeder woont in Utrecht.", "أمي تسكن في أوترخت.", "My mother lives in Utrecht.", 3],
+  ["de vader", 1, "الأب", "father", "Mijn vader werkt in Amsterdam.", "أبي يعمل في أمستردام.", "My father works in Amsterdam.", 3],
+  ["de broer", 1, "الأخ", "brother", "Mijn broer is twintig jaar.", "أخي عمره عشرون سنة.", "My brother is twenty years old.", 3],
+  ["de zus", 1, "الأخت", "sister", "Mijn zus leert Nederlands.", "أختي تتعلّم الهولندية.", "My sister learns Dutch.", 3],
+  ["de vriend", 1, "الصديق", "friend", "Mijn vriend heet Sam.", "صديقي اسمه سام.", "My friend is called Sam.", 3],
+  ["het potlood", 2, "قلم الرصاص", "pencil", "Ik schrijf met een potlood.", "أكتب بقلم رصاص.", "I write with a pencil.", 2],
+  ["het schrift", 2, "الدفتر", "notebook", "Het schrift ligt op de tafel.", "الدفتر على الطاولة.", "The notebook is on the table.", 2],
+  ["de tas", 2, "الحقيبة", "bag", "Mijn tas is zwart.", "حقيبتي سوداء.", "My bag is black.", 3],
+  ["de deur", 2, "الباب", "door", "De deur is open.", "الباب مفتوح.", "The door is open.", 3],
+  ["het raam", 2, "النافذة", "window", "Het raam is dicht.", "النافذة مغلقة.", "The window is closed.", 3],
+  ["de vraag", 2, "السؤال", "question", "Ik heb een vraag.", "عندي سؤال.", "I have a question.", 3],
+  ["het antwoord", 2, "الجواب", "answer", "Het antwoord is goed.", "الجواب صحيح.", "The answer is correct.", 2],
+  ["de pauze", 2, "الاستراحة", "break", "De pauze is om elf uur.", "الاستراحة الساعة الحادية عشرة.", "The break is at eleven o'clock.", 2],
+  ["de woonkamer", 3, "غرفة المعيشة", "living room", "De woonkamer is groot.", "غرفة المعيشة كبيرة.", "The living room is big.", 3],
+  ["de badkamer", 3, "الحمّام", "bathroom", "De badkamer is klein.", "الحمّام صغير.", "The bathroom is small.", 3],
+  ["het bed", 3, "السرير", "bed", "Het bed staat in de slaapkamer.", "السرير في غرفة النوم.", "The bed is in the bedroom.", 3],
+  ["de bank", 3, "الكنبة", "sofa", "Ik zit op de bank.", "أجلس على الكنبة.", "I sit on the sofa.", 2],
+  ["de lamp", 3, "المصباح", "lamp", "De lamp staat op de tafel.", "المصباح على الطاولة.", "The lamp is on the table.", 2],
+  ["de sleutel", 3, "المفتاح", "key", "Waar is mijn sleutel?", "أين مفتاحي؟", "Where is my key?", 3],
+  ["de straat", 3, "الشارع", "street", "De straat is rustig.", "الشارع هادئ.", "The street is quiet.", 3],
+  ["de tuin", 3, "الحديقة", "garden", "De kinderen spelen in de tuin.", "الأطفال يلعبون في الحديقة.", "The children play in the garden.", 2],
+  ["de kaas", 4, "الجبن", "cheese", "Ik eet brood met kaas.", "آكل خبزاً مع الجبن.", "I eat bread with cheese.", 3],
+  ["het ei", 4, "البيضة", "egg", "Ik eet een ei bij het ontbijt.", "آكل بيضة على الفطور.", "I eat an egg at breakfast.", 2],
+  ["de rijst", 4, "الأرز", "rice", "Wij eten rijst met groente.", "نأكل الأرز مع الخضار.", "We eat rice with vegetables.", 2],
+  ["de soep", 4, "الحساء", "soup", "De soep is warm.", "الحساء ساخن.", "The soup is warm.", 2],
+  ["het water", 4, "الماء", "water", "Ik drink een glas water.", "أشرب كوب ماء.", "I drink a glass of water.", 3],
+  ["de suiker", 4, "السكر", "sugar", "Koffie met suiker, alstublieft.", "قهوة مع سكر، من فضلك.", "Coffee with sugar, please.", 2],
+  ["de banaan", 4, "الموزة", "banana", "De banaan is geel.", "الموزة صفراء.", "The banana is yellow.", 2],
+  ["het vlees", 4, "اللحم", "meat", "Ik koop vlees op de markt.", "أشتري اللحم من السوق.", "I buy meat at the market.", 2],
+  ["de tand", 5, "السن", "tooth", "Mijn tand doet pijn.", "سنّي يؤلمني.", "My tooth hurts.", 2],
+  ["het oor", 5, "الأذن", "ear", "Mijn oor doet pijn.", "أذني تؤلمني.", "My ear hurts.", 2],
+  ["het oog", 5, "العين", "eye", "Mijn oog is rood.", "عيني حمراء.", "My eye is red.", 2],
+  ["de hand", 5, "اليد", "hand", "Ik was mijn handen.", "أغسل يديّ.", "I wash my hands.", 3],
+  ["de voet", 5, "القدم", "foot", "Mijn voet doet pijn.", "قدمي تؤلمني.", "My foot hurts.", 2],
+  ["de rug", 5, "الظهر", "back", "Ik heb pijn in mijn rug.", "عندي ألم في ظهري.", "I have pain in my back.", 3],
+  ["de koorts", 5, "الحمى", "fever", "Het kind heeft koorts.", "الطفل عنده حمى.", "The child has a fever.", 3],
+  ["het medicijn", 5, "الدواء", "medicine", "Ik neem het medicijn 's avonds.", "آخذ الدواء مساءً.", "I take the medicine in the evening.", 3],
+  ["het shirt", 6, "القميص", "shirt", "Het shirt is wit.", "القميص أبيض.", "The shirt is white.", 2],
+  ["de trui", 6, "الكنزة", "sweater", "Ik draag een warme trui.", "أرتدي كنزة دافئة.", "I wear a warm sweater.", 2],
+  ["de sok", 6, "الجورب", "sock", "De sok is zwart.", "الجورب أسود.", "The sock is black.", 2],
+  ["de pet", 6, "القبعة", "cap", "Hij draagt een pet.", "هو يرتدي قبعة.", "He wears a cap.", 2],
+  ["de handschoen", 6, "القفاز", "glove", "De handschoenen zijn warm.", "القفازات دافئة.", "The gloves are warm.", 2],
+  ["de sjaal", 6, "الوشاح", "scarf", "De sjaal is rood.", "الوشاح أحمر.", "The scarf is red.", 2],
+  ["het horloge", 6, "ساعة اليد", "watch", "Mijn horloge is nieuw.", "ساعتي جديدة.", "My watch is new.", 2],
+  ["de bril", 6, "النظارة", "glasses", "Ik draag een bril.", "أرتدي نظارة.", "I wear glasses.", 3],
+  ["de fiets", 7, "الدراجة", "bicycle", "Ik ga met de fiets naar school.", "أذهب بالدراجة إلى المدرسة.", "I go to school by bicycle.", 3],
+  ["de auto", 7, "السيارة", "car", "De auto staat voor het huis.", "السيارة أمام البيت.", "The car is in front of the house.", 3],
+  ["het vliegtuig", 7, "الطائرة", "airplane", "Het vliegtuig is groot.", "الطائرة كبيرة.", "The airplane is big.", 2],
+  ["de boot", 7, "القارب", "boat", "De boot vaart op het water.", "القارب يبحر على الماء.", "The boat sails on the water.", 2],
+  ["het perron", 7, "الرصيف (في المحطة)", "platform", "De trein staat op perron 5.", "القطار على الرصيف 5.", "The train is at platform 5.", 3],
+  ["de koffer", 7, "حقيبة السفر", "suitcase", "Mijn koffer is zwaar.", "حقيبة سفري ثقيلة.", "My suitcase is heavy.", 2],
+  ["de hoek", 7, "الزاوية", "corner", "De winkel is op de hoek.", "المتجر على الزاوية.", "The shop is on the corner.", 2],
+  ["de brug", 7, "الجسر", "bridge", "De brug is over de rivier.", "الجسر فوق النهر.", "The bridge is over the river.", 2],
+  ["de foto", 8, "الصورة", "photo", "De foto is mooi.", "الصورة جميلة.", "The photo is beautiful.", 2],
+  ["het lied", 8, "الأغنية", "song", "Het lied is leuk.", "الأغنية ممتعة.", "The song is fun.", 2],
+  ["de dans", 8, "الرقص", "dance", "Dansen is mijn hobby.", "الرقص هوايتي.", "Dancing is my hobby.", 2],
+  ["het park", 8, "الحديقة العامة", "park", "Wij wandelen in het park.", "نتنزّه في الحديقة العامة.", "We walk in the park.", 3],
+  ["de hond", 8, "الكلب", "dog", "De hond speelt in het park.", "الكلب يلعب في الحديقة.", "The dog plays in the park.", 2],
+  ["de kat", 8, "القطة", "cat", "De kat slaapt op de bank.", "القطة تنام على الكنبة.", "The cat sleeps on the sofa.", 2],
+  ["de gitaar", 8, "الغيتار", "guitar", "Hij speelt gitaar.", "هو يعزف الغيتار.", "He plays guitar.", 2],
+  ["het zwembad", 8, "المسبح", "swimming pool", "Ik zwem in het zwembad.", "أسبح في المسبح.", "I swim in the swimming pool.", 2],
+].map(([word, thema, ar, en, ex, exAr, exEn, imp], index) => ({
+  id: `a1v${65 + index}`, word, thema, les: `A1.${thema * 2 - 1}`, imp, ar, en, ex, exAr, exEn,
+  sourcePage: window.A1_CONTENT.themes[thema - 1].page,
+})));
+
+// 14 extra daily phrases.
+// [categoryAr, categoryEn, thema, phrase, ar, en]
+window.A1_CONTENT.dailyPhrases.push(...[
+  ["التعارف", "Introductions", 1, "Hoe gaat het?", "كيف حالك؟", "How are you?"],
+  ["التعارف", "Introductions", 1, "Goed, dank je.", "بخير، شكراً.", "Fine, thank you."],
+  ["التعارف", "Introductions", 1, "Waar kom je vandaan?", "من أين أنت؟", "Where do you come from?"],
+  ["التعارف", "Introductions", 1, "Ik kom uit Syrië.", "أنا من سوريا.", "I come from Syria."],
+  ["الصف", "Classroom", 2, "Spreekt u Engels?", "هل تتكلم الإنكليزية؟", "Do you speak English?"],
+  ["الصف", "Classroom", 2, "Ik begrijp het niet.", "لا أفهم.", "I don't understand."],
+  ["الصف", "Classroom", 2, "Kunt u dat herhalen?", "هل يمكنك تكرار ذلك؟", "Can you repeat that?"],
+  ["الوقت", "Time", 6, "Hoe laat is het?", "كم الساعة؟", "What time is it?"],
+  ["الوقت", "Time", 6, "Het is drie uur.", "الساعة الثالثة.", "It is three o'clock."],
+  ["الاتجاهات", "Directions", 7, "Waar is het toilet?", "أين الحمّام؟", "Where is the toilet?"],
+  ["الصحة", "Health", 5, "Ik heb honger.", "أنا جائع.", "I am hungry."],
+  ["الصحة", "Health", 5, "Ik heb dorst.", "أنا عطشان.", "I am thirsty."],
+  ["الصحة", "Health", 5, "Ik ben moe.", "أنا متعب.", "I am tired."],
+  ["المحادثة", "Conversation", 8, "Tot morgen!", "إلى الغد!", "See you tomorrow!"],
+].map(([categoryAr, categoryEn, thema, phrase, ar, en], index) => ({
+  id: `a1p${27 + index}`, thema, categoryAr, categoryEn, phrase, ar, en,
+  example: phrase, exampleAr: ar, exampleEn: en,
+  sourcePage: window.A1_CONTENT.themes[thema - 1].page,
+})));
+
+// 7 extra word-order sentences with varied subjects.
+window.A1_CONTENT.wordOrder.push(
+  { words: ["in", "Hij", "Amsterdam.", "werkt"], answer: "Hij werkt in Amsterdam." },
+  { words: ["Nederlands.", "Wij", "leren"], answer: "Wij leren Nederlands." },
+  { words: ["een", "Zij", "huis.", "in", "woont"], answer: "Zij woont in een huis." },
+  { words: ["acht", "De", "om", "bus", "uur.", "komt"], answer: "De bus komt om acht uur." },
+  { words: ["morgen", "Ik", "afspraak.", "een", "heb"], answer: "Ik heb morgen een afspraak." },
+  { words: ["thee.", "Mijn", "drinkt", "zus"], answer: "Mijn zus drinkt thee." },
+  { words: ["pin.", "U", "met", "betaalt"], answer: "U betaalt met pin." },
+);
+
+// One exam per theme (8 exams x 6 questions), mirroring the A2 structure.
+// [qAr, qEn, options, ans, expAr, expEn]
+window.A1_CONTENT.examSets = [
+  { thema: 1, questions: [
+    ["أي تحية تناسب الصباح؟", "Which greeting is used in the morning?", ["Goedenavond", "Goedemorgen", "Tot ziens"], 1, "Goedemorgen تعني صباح الخير.", "Goedemorgen means good morning."],
+    ["أكمل: Ik ___ Julia.", "Complete: Ik ___ Julia.", ["woon", "werk", "heet"], 2, "مع Ik نستخدم heet من الفعل heten.", "With Ik we use heet from heten."],
+    ["اختر الأداة الصحيحة: ___ kind", "Choose the correct article: ___ kind", ["het", "de", "een"], 0, "نقول het kind.", "The correct phrase is het kind."],
+    ["أكمل: Mijn moeder en mijn vader zijn mijn ___.", "Complete: Mijn moeder en mijn vader zijn mijn ___.", ["school", "familie", "stad"], 1, "الأم والأب من العائلة: de familie.", "Mother and father are family: de familie."],
+    ["أكمل: Waar kom je ___?", "Complete: Waar kom je ___?", ["in", "op", "vandaan"], 2, "نسأل عن الأصل بـ Waar kom je vandaan؟", "Ask about origin with Waar kom je vandaan?"],
+    ["ما الجواب المناسب عن: Hoe gaat het?", "What is a good answer to: Hoe gaat het?", ["Goed, dank je.", "Tot ziens.", "Een pen, alstublieft."], 0, "Goed, dank je تعني بخير، شكراً.", "Goed, dank je means fine, thank you."],
+  ]},
+  { thema: 2, questions: [
+    ["ما معنى zeven؟", "What does zeven mean?", ["ستة", "سبعة", "ثمانية"], 1, "zeven تعني سبعة.", "zeven means seven."],
+    ["ما اليوم الذي يأتي بعد maandag؟", "Which day comes after maandag?", ["zondag", "vrijdag", "dinsdag"], 2, "بعد الاثنين يأتي الثلاثاء dinsdag.", "Tuesday (dinsdag) comes after Monday."],
+    ["أكمل: Ik ___ Nederlands.", "Complete: Ik ___ Nederlands.", ["leer", "leert", "leren"], 0, "مع Ik نستخدم leer.", "Use leer with Ik."],
+    ["اختر الأداة الصحيحة: ___ boek", "Choose the correct article: ___ boek", ["de", "het", "op"], 1, "نقول het boek.", "The correct phrase is het boek."],
+    ["أكمل: Wij ___ cursisten.", "Complete: Wij ___ cursisten.", ["ben", "is", "zijn"], 2, "مع Wij نستخدم zijn.", "Use zijn with Wij."],
+    ["أكمل: De docent geeft een ___.", "Complete: De docent geeft een ___.", ["antwoord", "deur", "tas"], 0, "المعلّم يعطي جواباً: het antwoord.", "The teacher gives an answer: het antwoord."],
+  ]},
+  { thema: 3, questions: [
+    ["اختر الأداة الصحيحة: ___ huis", "Choose the correct article: ___ huis", ["de", "het", "in"], 1, "نقول het huis.", "The correct phrase is het huis."],
+    ["أكمل: Ik ___ in Utrecht.", "Complete: Ik ___ in Utrecht.", ["woont", "wonen", "woon"], 2, "مع Ik نستخدم woon.", "Use woon with Ik."],
+    ["أكمل: De keuken is ___ het huis.", "Complete: De keuken is ___ het huis.", ["in", "op", "naar"], 0, "المطبخ داخل البيت: in het huis.", "The kitchen is in the house: in het huis."],
+    ["أين المفتاح؟ Waar is de sleutel?", "Where is the key? Waar is de sleutel?", ["Op de tafel.", "Tot morgen.", "Goed, dank je."], 0, "Op de tafel تعني على الطاولة.", "Op de tafel means on the table."],
+    ["ما معنى: De woonkamer is groot.", "What does this mean: De woonkamer is groot.", ["غرفة المعيشة صغيرة.", "غرفة المعيشة كبيرة.", "المطبخ كبير."], 1, "groot تعني كبير.", "groot means big."],
+    ["أكمل: Ik huur een ___.", "Complete: Ik huur een ___.", ["buurt", "straat", "appartement"], 2, "نستأجر شقة: een appartement.", "You rent an apartment: een appartement."],
+  ]},
+  { thema: 4, questions: [
+    ["أكمل: Ik bestel ___ appel.", "Complete: Ik bestel ___ appel.", ["een", "de", "het"], 0, "نستخدم een مع اسم مفرد غير محدد.", "Use een with an indefinite singular noun."],
+    ["أكمل: Hoeveel ___ dit?", "Complete: Hoeveel ___ dit?", ["kost", "koop", "eet"], 0, "نسأل عن السعر بـ Hoeveel kost dit؟", "Ask the price with Hoeveel kost dit?"],
+    ["أكمل: Ik betaal met ___.", "Complete: Ik betaal met ___.", ["trein", "pin", "jas"], 1, "نقول betalen met pin.", "The expression is betalen met pin."],
+    ["ما معنى de kaas؟", "What does de kaas mean?", ["الخبز", "الحليب", "الجبن"], 2, "de kaas تعني الجبن.", "de kaas means cheese."],
+    ["أكمل: Ik eet brood met ___.", "Complete: Ik eet brood met ___.", ["kaas", "station", "schoen"], 0, "نأكل الخبز مع الجبن.", "We eat bread with cheese."],
+    ["أكمل: Op de markt koop ik ___.", "Complete: Op de markt koop ik ___.", ["trein", "groente", "jas"], 1, "نشتري الخضار من السوق.", "We buy vegetables at the market."],
+  ]},
+  { thema: 5, questions: [
+    ["أكمل: Ik heb pijn in mijn ___.", "Complete: Ik heb pijn in mijn ___.", ["boek", "hoofd", "stoel"], 1, "الألم في الرأس: mijn hoofd.", "Pain in my head: mijn hoofd."],
+    ["أكمل: Ik maak een ___ bij de dokter.", "Complete: Ik maak een ___ bij de dokter.", ["afspraak", "film", "tas"], 0, "نحجز موعداً: een afspraak maken.", "You make an appointment: een afspraak maken."],
+    ["ما معنى de apotheek؟", "What does de apotheek mean?", ["المدرسة", "المحطة", "الصيدلية"], 2, "de apotheek تعني الصيدلية.", "de apotheek means pharmacy."],
+    ["أكمل: Het kind heeft ___.", "Complete: Het kind heeft ___.", ["koorts", "kaas", "muziek"], 0, "الطفل عنده حمى: koorts.", "The child has a fever: koorts."],
+    ["أكمل: Ik bel ___ dokter.", "Complete: Ik bel ___ dokter.", ["naar", "de", "met"], 1, "نقول Ik bel de dokter بدون حرف جر.", "Say Ik bel de dokter with no preposition."],
+    ["أكمل: Mijn tand doet ___.", "Complete: Mijn tand doet ___.", ["pijn", "leuk", "groot"], 0, "نقول pijn doen للألم.", "Use pijn doen for hurting."],
+  ]},
+  { thema: 6, questions: [
+    ["ما معنى Welke maat؟", "What does Welke maat? mean?", ["كم السعر؟", "أي مقاس؟", "أي يوم؟"], 1, "Welke maat تعني أي مقاس؟", "Welke maat means which size?"],
+    ["أكمل: Ik zoek een ___ jas.", "Complete: Ik zoek een ___ jas.", ["blauw", "blauwen", "blauwe"], 2, "قبل الاسم نستخدم blauwe.", "Before a noun we use blauwe."],
+    ["أكمل: Het is drie ___.", "Complete: Het is drie ___.", ["uur", "dag", "maat"], 0, "نقول drie uur للساعة الثالثة.", "Say drie uur for three o'clock."],
+    ["أكمل: In de winter draag ik een warme ___.", "Complete: In de winter draag ik een warme ___.", ["rok", "trui", "jurk"], 1, "في الشتاء نرتدي كنزة دافئة.", "In winter we wear a warm sweater."],
+    ["أكمل: De schoen is te ___.", "Complete: De schoen is te ___.", ["klein", "lekker", "snel"], 0, "الحذاء صغير جداً: te klein.", "The shoe is too small: te klein."],
+    ["اختر الأداة الصحيحة: ___ bril", "Choose the correct article: ___ bril", ["het", "de", "in"], 1, "نقول de bril.", "The correct phrase is de bril."],
+  ]},
+  { thema: 7, questions: [
+    ["أكمل: Een kaartje ___ Utrecht, alstublieft.", "Complete: Een kaartje ___ Utrecht, alstublieft.", ["in", "op", "naar"], 2, "تذكرة إلى مدينة: een kaartje naar Utrecht.", "A ticket to a city: een kaartje naar Utrecht."],
+    ["أكمل: De bus komt om acht ___.", "Complete: De bus komt om acht ___.", ["uur", "dag", "keer"], 0, "نقول om acht uur.", "Say om acht uur."],
+    ["أكمل: De trein staat op het ___.", "Complete: De trein staat op het ___.", ["perron", "park", "bed"], 0, "القطار على الرصيف: het perron.", "The train is at the platform: het perron."],
+    ["أكمل: Ik ga met de ___ naar school.", "Complete: Ik ga met de ___ naar school.", ["boot", "fiets", "brug"], 1, "نذهب بالدراجة: met de fiets.", "We go by bicycle: met de fiets."],
+    ["ما معنى: Naar het station, alstublieft.", "What does this mean: Naar het station, alstublieft.", ["إلى المحطة، من فضلك.", "إلى المدرسة، من فضلك.", "إلى السوق، من فضلك."], 0, "het station تعني المحطة.", "het station means the station."],
+    ["أكمل: De brug is ___ de rivier.", "Complete: De brug is ___ de rivier.", ["in", "over", "met"], 1, "الجسر فوق النهر: over de rivier.", "The bridge is over the river: over de rivier."],
+  ]},
+  { thema: 8, questions: [
+    ["أكمل: Ik luister ___ muziek.", "Complete: Ik luister ___ muziek.", ["op", "in", "naar"], 2, "نقول luisteren naar muziek.", "The phrase is luisteren naar muziek."],
+    ["أكمل: Ik heb ___ hobby.", "Complete: Ik heb ___ hobby.", ["geen", "niet", "een de"], 0, "لنفي اسم نستخدم geen.", "Use geen to negate a noun."],
+    ["أكمل: Hij speelt ___.", "Complete: Hij speelt ___.", ["de voetbal", "voetbal", "het voetbal"], 1, "نقول voetbal spelen بدون أداة.", "Say voetbal spelen with no article."],
+    ["أكمل: In het weekend ___ ik.", "Complete: In het weekend ___ ik.", ["sporten", "sportt", "sport"], 2, "مع Ik نستخدم sport.", "Use sport with Ik."],
+    ["ما معنى: De film is leuk.", "What does this mean: De film is leuk.", ["الفيلم ممتع.", "الفيلم طويل.", "الفيلم جديد."], 0, "leuk تعني ممتع.", "leuk means fun/nice."],
+    ["أكمل: Wij spelen een ___.", "Complete: Wij spelen een ___.", ["spel", "station", "schoen"], 0, "نلعب لعبة: een spel spelen.", "We play a game: een spel spelen."],
+  ]},
+].map((exam) => ({
+  thema: exam.thema,
+  questions: exam.questions.map(([qAr, qEn, options, ans, expAr, expEn]) => ({ qAr, qEn, options, ans, expAr, expEn })),
+}));
+
+// Longer, more natural dialogues for themes 3, 4, and 6.
+(function () {
+  const byId = Object.fromEntries(window.A1_CONTENT.dialogues.map((d) => [d.id, d]));
+  if (byId.a1d3) byId.a1d3.lines.push(
+    { speaker: "B", nl: "Wat is de huur?", ar: "كم الإيجار؟", en: "What is the rent?" },
+    { speaker: "A", nl: "De huur is vierhonderd euro.", ar: "الإيجار أربعمئة يورو.", en: "The rent is four hundred euros." },
+  );
+  if (byId.a1d4) byId.a1d4.lines.push(
+    { speaker: "B", nl: "Dat is twee euro.", ar: "هذا يوروان.", en: "That is two euros." },
+    { speaker: "A", nl: "Ik betaal met pin.", ar: "أدفع بالبطاقة.", en: "I pay by card." },
+  );
+  if (byId.a1d6) {
+    byId.a1d6.lines[3] = { speaker: "B", nl: "Hier is maat M. Past de jas?", ar: "تفضل، المقاس M. هل يناسبك المعطف؟", en: "Here is size M. Does the coat fit?" };
+    byId.a1d6.lines.push(
+      { speaker: "A", nl: "Ja, de jas past goed. Dank u wel.", ar: "نعم، المعطف مناسب. شكراً جزيلاً.", en: "Yes, the coat fits well. Thank you very much." },
+    );
+  }
+})();
