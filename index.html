@@ -356,6 +356,10 @@
       #exam-theme-nav::-webkit-scrollbar { display: none; }
       #main-section-nav > *, #theme-nav > *, #exam-theme-nav > * { flex-shrink: 0; }
     }
+    @media (max-width: 1023.5px) {
+      #site-app { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+      #toast-container { bottom: calc(88px + env(safe-area-inset-bottom)); }
+    }
     html { -webkit-text-size-adjust: 100%; }
     body { overflow-x: hidden; }
   </style>
@@ -654,6 +658,11 @@
       </div>
     </div>
   </footer>
+
+  <!-- Mobile bottom navigation: thumb-reachable section switcher -->
+  <nav id="mobile-bottom-nav" aria-label="Sections"
+       class="lg:hidden fixed bottom-0 inset-x-0 z-40 surface-sticky backdrop-blur-md border-t"
+       style="border-color: var(--border-main); padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -6px 24px rgba(0,0,0,0.12);"></nav>
 
   </div>
 
@@ -3695,6 +3704,30 @@
         }).join('');
       }
 
+      const bottomNav = document.getElementById('mobile-bottom-nav');
+      if (bottomNav) {
+        const ar = state.lang === 'ar';
+        const items = [
+          { id: 'grammar', icon: '📚', label: ar ? 'القواعد' : 'Grammar', badge: `${studiedCount}/${TOTAL_LESSONS}` },
+          { id: 'vocab', icon: '📖', label: ar ? 'الكلمات' : 'Words', badge: `${learnedVocabCount}/${VOCABULARY.length}` },
+          state.level === 'A1'
+            ? { id: 'verbs', icon: '💬', label: ar ? 'العبارات' : 'Phrases', badge: `${learnedPhrasesCount}/${A1_CONTENT.dailyPhrases.length}` }
+            : { id: 'verbs', icon: '🔤', label: ar ? 'الأفعال' : 'Verbs', badge: `${learnedVerbsCount}/${IRREGULAR_VERBS.length}` },
+          { id: 'exams', icon: '📝', label: ar ? 'الامتحانات' : 'Exams', badge: `${passedExamsCount}/${EXAMS.length}` },
+          { id: 'review', icon: '🔁', label: ar ? 'المراجعة' : 'Review', badge: getSrsDueCount() > 0 ? `${getSrsDueCount()}` : '✓' },
+        ];
+        bottomNav.innerHTML = `<div class="grid grid-cols-5 max-w-xl mx-auto px-1">${items.map((item) => {
+          const active = state.activeSection === item.id;
+          return `<button type="button" onclick="selectSection('${item.id}')" aria-current="${active ? 'page' : 'false'}"
+            class="relative flex flex-col items-center justify-center gap-0.5 py-2 cursor-pointer transition ${active ? '' : 'opacity-60'}"
+            style="${active ? 'color: var(--primary);' : 'color: var(--text-muted);'}">
+            ${active ? '<span class="absolute top-0 h-1 w-10 rounded-full" style="background: var(--primary);"></span>' : ''}
+            <span class="relative text-xl leading-none">${item.icon}<span class="font-latin absolute -top-1.5 -end-3 text-[9px] font-extrabold px-1 rounded-full ${active ? 'badge-primary' : 'surface-subtle'}">${item.badge}</span></span>
+            <span class="text-[11px] font-extrabold leading-tight">${item.label}</span>
+          </button>`;
+        }).join('')}</div>`;
+      }
+
       if (grammarWrap) {
         grammarWrap.classList.toggle('hidden', state.activeSection !== 'grammar');
       }
@@ -4406,16 +4439,22 @@
           </section>
 
           <!-- Prev / Next Lesson Navigation -->
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div class="grid grid-cols-2 gap-3 pt-1">
             ${
               prevLesson
-                ? `<button type="button" onclick="selectLesson('${prevLesson.id}')" class="px-4 py-2.5 rounded-2xl surface-card hover:opacity-85 text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer">${t().prevBtn(prevLesson.id)}</button>`
+                ? `<button type="button" onclick="selectLesson('${prevLesson.id}')" class="min-h-[56px] px-4 py-3 rounded-2xl surface-card hover:opacity-85 text-start shadow-sm transition cursor-pointer">
+                     <span class="block text-xs sm:text-sm font-extrabold">${t().prevBtn(prevLesson.id)}</span>
+                     <span dir="ltr" class="font-latin block text-[11px] font-bold text-muted-c truncate text-left">${escapeHtml(prevLesson.title)}</span>
+                   </button>`
                 : '<div></div>'
             }
             ${
               nextLesson
-                ? `<button type="button" onclick="selectLesson('${nextLesson.id}')" class="px-4 py-2.5 rounded-2xl btn-primary text-xs sm:text-sm font-extrabold shadow-md transition cursor-pointer">${t().nextBtn(nextLesson.id)}</button>`
-                : `<button type="button" onclick="selectSection('vocab')" class="px-4 py-2.5 rounded-2xl btn-primary text-xs sm:text-sm font-extrabold shadow-md transition cursor-pointer">${t().goVocabBtn}</button>`
+                ? `<button type="button" onclick="selectLesson('${nextLesson.id}')" class="min-h-[56px] px-4 py-3 rounded-2xl btn-primary text-end shadow-md transition cursor-pointer">
+                     <span class="block text-xs sm:text-sm font-extrabold">${t().nextBtn(nextLesson.id)}</span>
+                     <span dir="ltr" class="font-latin block text-[11px] font-bold opacity-85 truncate">${escapeHtml(nextLesson.title)}</span>
+                   </button>`
+                : `<button type="button" onclick="selectSection('vocab')" class="min-h-[56px] px-4 py-3 rounded-2xl btn-primary text-xs sm:text-sm font-extrabold shadow-md transition cursor-pointer">${t().goVocabBtn}</button>`
             }
           </div>
         </article>
